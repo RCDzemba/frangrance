@@ -1,0 +1,1401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DIOR | Luxury Beauty & Cosmetics</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f8f5f2;
+            color: #333;
+            overflow-x: hidden;
+        }
+        
+        /* Scroll progress bar */
+        .scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 0%;
+            height: 3px;
+            background-color: #8a6d3b;
+            z-index: 2000;
+            transition: width 0.1s;
+        }
+        
+        /* SIDE NAVIGATION BAR */
+        .side-nav {
+            position: fixed;
+            left: 30px;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 1001;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 20px 10px;
+            border-radius: 25px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            backdrop-filter: blur(10px);
+        }
+        
+        .side-nav-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #333;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.3s;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            position: relative;
+        }
+        
+        .side-nav-btn:hover {
+            background: #8a6d3b;
+            color: white;
+            transform: translateY(-3px);
+        }
+        
+        .side-nav-btn.active {
+            background: #8a6d3b;
+            color: white;
+        }
+        
+        .side-nav-btn .tooltip {
+            position: absolute;
+            left: 50px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: #333;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 4px;
+            font-size: 12px;
+            white-space: nowrap;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s;
+            pointer-events: none;
+        }
+        
+        .side-nav-btn .tooltip:before {
+            content: '';
+            position: absolute;
+            left: -5px;
+            top: 50%;
+            transform: translateY(-50%);
+            border-right: 5px solid #333;
+            border-top: 5px solid transparent;
+            border-bottom: 5px solid transparent;
+        }
+        
+        .side-nav-btn:hover .tooltip {
+            opacity: 1;
+            visibility: visible;
+            left: 55px;
+        }
+        
+        /* Header with scroll transitions */
+        .header {
+            background-color: white;
+            padding: 15px 30px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            transition: all 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            transform: translateY(0);
+        }
+        
+        .header.hidden {
+            transform: translateY(-100%);
+        }
+        
+        .header.scrolled {
+            padding: 10px 30px;
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+        
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #eee;
+            transition: padding-bottom 0.3s;
+        }
+        
+        .header.scrolled .top-nav {
+            padding-bottom: 10px;
+        }
+        
+        .logo {
+            font-size: 24px;
+            font-weight: 300;
+            letter-spacing: 3px;
+            color: #000;
+            text-decoration: none;
+            transition: font-size 0.3s;
+        }
+        
+        .header.scrolled .logo {
+            font-size: 20px;
+        }
+        
+        .nav-icons {
+            display: flex;
+            gap: 20px;
+        }
+        
+        .nav-icons a {
+            color: #333;
+            text-decoration: none;
+            font-size: 16px;
+            transition: font-size 0.3s;
+        }
+        
+        .header.scrolled .nav-icons a {
+            font-size: 14px;
+        }
+        
+        .main-nav {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            padding-top: 15px;
+            transition: padding-top 0.3s, opacity 0.3s;
+        }
+        
+        .header.scrolled .main-nav {
+            padding-top: 10px;
+            opacity: 0.9;
+        }
+        
+        .main-nav a {
+            color: #333;
+            text-decoration: none;
+            font-size: 14px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            transition: font-size 0.3s;
+            position: relative;
+        }
+        
+        .header.scrolled .main-nav a {
+            font-size: 12px;
+        }
+        
+        .main-nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background-color: #8a6d3b;
+            transition: width 0.3s ease;
+        }
+        
+        .main-nav a:hover::after {
+            width: 100%;
+        }
+        
+        /* HERO SECTION WITH IMAGE/VIDEO SWITCHING */
+        .hero {
+            height: 100vh;
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            margin-bottom: 50px;
+        }
+        
+        .hero-media {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            object-fit: cover;
+            transform-origin: center center;
+            transition: transform .3s ease-out, opacity .4s;
+            z-index: 1;
+        }
+        
+        .hero-video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.45);
+            z-index: 2;
+            transition: opacity .4s;
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 3;
+            text-align: center;
+            color: white;
+            width: 90%;
+            max-width: 800px;
+            transition: transform .3s ease-out, opacity .3s;
+            opacity: 0;
+            animation: fadeInUp 1s 0.5s forwards;
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .hero h1 {
+            font-size: 64px;
+            font-weight: 300;
+            margin-bottom: 20px;
+            letter-spacing: 3px;
+            opacity: 0;
+            animation: fadeInUp 1s 0.7s forwards;
+        }
+        
+        .hero p {
+            font-size: 20px;
+            margin-bottom: 30px;
+            line-height: 1.6;
+            opacity: 0;
+            animation: fadeInUp 1s 0.9s forwards;
+        }
+        
+        .cta-button {
+            background-color: white;
+            color: #333;
+            padding: 15px 30px;
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            font-size: 14px;
+            display: inline-block;
+            transition: all 0.3s;
+            opacity: 0;
+            animation: fadeInUp 1s 1.1s forwards;
+        }
+        
+        .cta-button:hover {
+            background-color: #f0f0f0;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+        
+        /* Video Sections with scroll transitions */
+        .video-section {
+            height: 100vh;
+            position: relative;
+            overflow: hidden;
+            margin: 100px 0;
+            opacity: 0;
+            transform: translateY(50px);
+            transition: opacity 1s, transform 1s;
+        }
+        
+        .video-section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .video-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+        
+        .section-video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .video-content {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            color: white;
+            z-index: 2;
+            width: 90%;
+            max-width: 800px;
+        }
+        
+        .video-content h2 {
+            font-size: 48px;
+            font-weight: 300;
+            margin-bottom: 20px;
+            letter-spacing: 2px;
+        }
+        
+        .video-content p {
+            font-size: 18px;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+        
+        .video-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.4);
+            z-index: 1;
+        }
+        
+        /* NEW: Perfume Lifestyle Section */
+        .perfume-lifestyle {
+            padding: 100px 30px;
+            background-color: #fff;
+            opacity: 0;
+            transform: translateY(50px);
+            transition: opacity 1s, transform 1s;
+        }
+        
+        .perfume-lifestyle.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .lifestyle-title {
+            text-align: center;
+            font-size: 36px;
+            font-weight: 300;
+            margin-bottom: 60px;
+            letter-spacing: 2px;
+            color: #333;
+        }
+        
+        .lifestyle-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .lifestyle-card {
+            position: relative;
+            overflow: hidden;
+            height: 500px;
+            border-radius: 8px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: transform 0.5s, box-shadow 0.5s;
+        }
+        
+        .lifestyle-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+        
+        .lifestyle-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.7s;
+        }
+        
+        .lifestyle-card:hover .lifestyle-img {
+            transform: scale(1.05);
+        }
+        
+        .lifestyle-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            padding: 30px;
+            background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+            color: white;
+        }
+        
+        .lifestyle-overlay h3 {
+            font-size: 22px;
+            font-weight: 400;
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+        }
+        
+        .lifestyle-overlay p {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+        
+        /* Products Section - PURE WHITE CONTAINERS */
+        .section-title {
+            text-align: center;
+            font-size: 28px;
+            font-weight: 300;
+            margin-bottom: 40px;
+            letter-spacing: 2px;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s, transform 0.8s;
+        }
+        
+        .section-title.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .products {
+            padding: 0 30px 60px;
+            opacity: 0;
+            transform: translateY(50px);
+            transition: opacity 1s, transform 1s;
+        }
+        
+        .products.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .product-card {
+            background-color: #ffffff; /* Pure white */
+            border: 1px solid #f0f0f0; /* Very light border for definition */
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+            opacity: 0;
+            transform: translateY(30px);
+            overflow: hidden;
+        }
+        
+        .product-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .product-card:nth-child(1) { transition-delay: 0.1s; }
+        .product-card:nth-child(2) { transition-delay: 0.2s; }
+        .product-card:nth-child(3) { transition-delay: 0.3s; }
+        .product-card:nth-child(4) { transition-delay: 0.4s; }
+        
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+        
+        .product-img {
+            height: 300px;
+            background-color: #ffffff; /* Pure white background */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            border-bottom: 1px solid #f5f5f5;
+        }
+        
+        .product-img img {
+            max-width: 80%;
+            max-height: 80%;
+            object-fit: contain;
+            transition: transform 0.5s;
+        }
+        
+        .product-card:hover .product-img img {
+            transform: scale(1.05);
+        }
+        
+        .product-info {
+            padding: 25px;
+            text-align: center;
+            background-color: #ffffff; /* Pure white */
+        }
+        
+        .product-name {
+            font-size: 16px;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #333;
+        }
+        
+        .product-price {
+            color: #8a6d3b;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+        
+        .product-button {
+            background-color: #333;
+            color: white;
+            padding: 10px 25px;
+            text-decoration: none;
+            font-size: 12px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            display: inline-block;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+            width: 100%;
+        }
+        
+        .product-button:hover {
+            background-color: #8a6d3b;
+        }
+        
+        /* Features */
+        .features {
+            display: flex;
+            justify-content: center;
+            background-color: white;
+            padding: 40px 30px;
+            margin: 100px 0;
+            flex-wrap: wrap;
+            gap: 40px;
+            opacity: 0;
+            transform: translateY(50px);
+            transition: opacity 1s, transform 1s;
+        }
+        
+        .features.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .feature {
+            text-align: center;
+            max-width: 250px;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.5s, transform 0.5s;
+        }
+        
+        .feature.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .feature:nth-child(1) { transition-delay: 0.1s; }
+        .feature:nth-child(2) { transition-delay: 0.2s; }
+        .feature:nth-child(3) { transition-delay: 0.3s; }
+        .feature:nth-child(4) { transition-delay: 0.4s; }
+        
+        .feature i {
+            font-size: 24px;
+            margin-bottom: 15px;
+            color: #8a6d3b;
+        }
+        
+        .feature h3 {
+            font-size: 16px;
+            margin-bottom: 10px;
+            font-weight: 500;
+        }
+        
+        .feature p {
+            font-size: 14px;
+            color: #666;
+        }
+        
+        /* Footer */
+        .footer {
+            background-color: #111;
+            color: #aaa;
+            padding: 60px 30px 30px;
+            opacity: 0;
+            transform: translateY(50px);
+            transition: opacity 1s, transform 1s;
+        }
+        
+        .footer.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto 40px;
+        }
+        
+        .footer-column {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.5s, transform 0.5s;
+        }
+        
+        .footer-column.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .footer-column:nth-child(1) { transition-delay: 0.1s; }
+        .footer-column:nth-child(2) { transition-delay: 0.2s; }
+        .footer-column:nth-child(3) { transition-delay: 0.3s; }
+        .footer-column:nth-child(4) { transition-delay: 0.4s; }
+        
+        .footer-column h3 {
+            color: white;
+            font-size: 16px;
+            margin-bottom: 20px;
+            font-weight: 500;
+            letter-spacing: 1px;
+        }
+        
+        .footer-column a {
+            display: block;
+            color: #aaa;
+            text-decoration: none;
+            margin-bottom: 10px;
+            font-size: 14px;
+            transition: color 0.3s;
+        }
+        
+        .footer-column a:hover {
+            color: white;
+        }
+        
+        .newsletter {
+            margin-top: 20px;
+        }
+        
+        .newsletter input {
+            padding: 10px;
+            width: 100%;
+            margin-bottom: 10px;
+            background-color: #222;
+            border: 1px solid #444;
+            color: white;
+            transition: border-color 0.3s;
+        }
+        
+        .newsletter input:focus {
+            outline: none;
+            border-color: #8a6d3b;
+        }
+        
+        .newsletter button {
+            background-color: #8a6d3b;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            width: 100%;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .newsletter button:hover {
+            background-color: #a1885f;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid #333;
+            font-size: 12px;
+            color: #777;
+        }
+        
+        /* Scroll indicator */
+        .scroll-indicator {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.9);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 999;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .scroll-indicator.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .scroll-indicator:hover {
+            background-color: white;
+            transform: translateY(-5px);
+        }
+        
+        /* Hero Media Switch Button */
+        .media-switch {
+            position: absolute;
+            bottom: 30px;
+            right: 30px;
+            z-index: 4;
+            background: rgba(255, 255, 255, 0.9);
+            border: none;
+            padding: 10px 15px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s;
+        }
+        
+        .media-switch:hover {
+            background: white;
+            transform: translateY(-2px);
+        }
+        
+        @media (max-width: 768px) {
+            .side-nav {
+                left: 15px;
+                padding: 15px 8px;
+            }
+            
+            .side-nav-btn {
+                width: 35px;
+                height: 35px;
+                font-size: 12px;
+            }
+            
+            .main-nav {
+                display: none;
+            }
+            
+            .hero h1 {
+                font-size: 40px;
+            }
+            
+            .hero p {
+                font-size: 16px;
+            }
+            
+            .video-content h2 {
+                font-size: 32px;
+            }
+            
+            .video-content p {
+                font-size: 16px;
+            }
+            
+            .header {
+                padding: 10px 20px;
+            }
+            
+            .header.scrolled {
+                padding: 8px 20px;
+            }
+            
+            .lifestyle-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .lifestyle-card {
+                height: 400px;
+            }
+            
+            .media-switch {
+                bottom: 20px;
+                right: 20px;
+                font-size: 10px;
+                padding: 8px 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Scroll Progress Bar -->
+    <div class="scroll-progress"></div>
+    
+    <!-- SIDE NAVIGATION BAR -->
+    <div class="side-nav" id="sideNav">
+        <a href="#hero" class="side-nav-btn active" data-target="hero">
+            <span class="tooltip">Home</span>
+            <i class="fas fa-home"></i>
+        </a>
+        <a href="#perfume-lifestyle" class="side-nav-btn" data-target="perfume-lifestyle">
+            <span class="tooltip">Fragrances</span>
+            <i class="fas fa-wine-bottle"></i>
+        </a>
+        <a href="#products" class="side-nav-btn" data-target="products">
+            <span class="tooltip">Products</span>
+            <i class="fas fa-shopping-bag"></i>
+        </a>
+        <a href="#video2" class="side-nav-btn" data-target="video2">
+            <span class="tooltip">Collections</span>
+            <i class="fas fa-gem"></i>
+        </a>
+        <a href="#features" class="side-nav-btn" data-target="features">
+            <span class="tooltip">Services</span>
+            <i class="fas fa-concierge-bell"></i>
+        </a>
+        <a href="#footer" class="side-nav-btn" data-target="footer">
+            <span class="tooltip">Contact</span>
+            <i class="fas fa-envelope"></i>
+        </a>
+    </div>
+    
+    <!-- Header with scroll effects -->
+    <header class="header">
+        <div class="top-nav">
+            <a href="/" class="logo">
+                <img src="hills-logo.png" alt="HillsCars">
+            </a>
+            <div class="nav-icons">
+                <a href="#"><i class="fas fa-search"></i></a>
+                <a href="#"><i class="far fa-user"></i></a>
+                <a href="#"><i class="far fa-heart"></i></a>
+                <a href="#"><i class="fas fa-shopping-bag"></i></a>
+            </div>
+        </div>
+        <nav class="main-nav">
+            
+            
+            <a href="Frangrance.html">Fragrance</a>
+            <a href="best-seller.html">Best Sellers</a>
+            <a href="new-items.html">New</a>
+            <a href="Gifts.html">Gifts</a>
+        </nav>
+    </header>
+
+    <!-- Hero Section with Image/Video Switching -->
+    <section class="hero" id="hero">
+        <div class="hero-media" id="heroMedia">
+            <!-- Video will be inserted here by JavaScript -->
+            <img src="https://images.unsplash.com/photo-1500835556837-99ac94a94552?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1920&q=80" 
+                 alt="Dior Luxury Beauty" class="hero-image" id="heroImage">
+        </div>
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1>THE ART OF COLOR</h1>
+            <p>Discover the new collection of vibrant lipsticks and eyeshadows crafted with the finest ingredients for lasting color and luxurious feel.</p>
+            <a href="#" class="cta-button">Explore Collection</a>
+        </div>
+        <button class="media-switch" id="mediaSwitch">
+            <i class="fas fa-video"></i> Switch to Video
+        </button>
+    </section>
+
+    <!-- Video Section 1 -->
+    <section class="video-section" id="video1">
+        <div class="video-container">
+            <video autoplay muted loop class="section-video">
+                <source src="https://assets.mixkit.co/videos/preview/mixkit-woman-applying-makeup-4054-large.mp4" type="video/mp4">
+            </video>
+            <div class="video-overlay"></div>
+        </div>
+        <div class="video-content">
+            <h2>LUMINOUS PERFECTION</h2>
+            <p>Experience the radiance of our new foundation collection, designed to enhance your natural beauty with lightweight, buildable coverage.</p>
+            <a href="#" class="cta-button">Shop Foundation</a>
+        </div>
+    </section>
+
+    <!-- NEW: Perfume Lifestyle Section -->
+    <section class="perfume-lifestyle" id="perfume-lifestyle">
+        <h2 class="lifestyle-title">THE SCENT OF ELEGANCE</h2>
+        <div class="lifestyle-grid">
+            <div class="lifestyle-card">
+                <img src="https://images.unsplash.com/photo-1541643600914-78b084683601?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" 
+                     alt="Elegant woman wearing perfume" class="lifestyle-img">
+                <div class="lifestyle-overlay">
+                    <h3>J'adore</h3>
+                    <p>The iconic floral bouquet that celebrates femininity</p>
+                </div>
+            </div>
+            
+            <div class="lifestyle-card">
+                <img src="https://images.unsplash.com/photo-1523293182086-7651a899d37f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" 
+                     alt="Man applying fragrance" class="lifestyle-img">
+                <div class="lifestyle-overlay">
+                    <h3>Sauvage</h3>
+                    <p>A fresh, spicy fragrance for the modern man</p>
+                </div>
+            </div>
+            
+            <div class="lifestyle-card">
+                <img src="https://images.unsplash.com/photo-1516550351647-1f1a5d6f0bf7?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" 
+                     alt="Woman enjoying fragrance moment" class="lifestyle-img">
+                <div class="lifestyle-overlay">
+                    <h3>Miss Dior</h3>
+                    <p>A romantic, charming scent for the free spirit</p>
+                </div>
+            </div>
+            
+            <div class="lifestyle-card">
+                <img src="https://images.unsplash.com/photo-1544441893-675973e31985?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" 
+                     alt="Couple sharing fragrance moment" class="lifestyle-img">
+                <div class="lifestyle-overlay">
+                    <h3>Joy by Dior</h3>
+                    <p>A vibrant, luminous expression of happiness</p>
+                </div>
+            </div>
+            
+            <div class="lifestyle-card">
+                <img src="https://images.unsplash.com/photo-1528747047-0757b6741d7a?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" 
+                     alt="Sophisticated woman with perfume" class="lifestyle-img">
+                <div class="lifestyle-overlay">
+                    <h3>Poison</h3>
+                    <p>A mysterious, hypnotic scent that captivates</p>
+                </div>
+            </div>
+            
+            <div class="lifestyle-card">
+                <img src="https://images.unsplash.com/photo-1544161515-4ab6ce6db874?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" 
+                     alt="Luxury fragrance moment" class="lifestyle-img">
+                <div class="lifestyle-overlay">
+                    <h3>Dior Homme</h3>
+                    <p>An elegant, woody fragrance with modern appeal</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Products - PURE WHITE CONTAINERS -->
+    <section class="products" id="products">
+        <h2 class="section-title">BEST SELLERS</h2>
+        <div class="product-grid">
+            <div class="product-card">
+                <div class="product-img">
+                    <img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Dior Lipstick">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-name">Rouge Dior Lipstick</h3>
+                    <p class="product-price">R249.99</p>
+                    <a href="#" class="product-button">Add to Bag</a>
+                </div>
+            </div>
+            
+            <div class="product-card">
+                <div class="product-img">
+                    <img src="https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Dior Perfume">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-name">J'adore Eau de Parfum</h3>
+                    <p class="product-price">R229.99</p>
+                    <a href="#" class="product-button">Add to Bag</a>
+                </div>
+            </div>
+            
+            <div class="product-card">
+                <div class="product-img">
+                    <img src="https://images.unsplash.com/photo-1556228578-9c360e1d8d34?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Dior Foundation">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-name">Forever Foundation</h3>
+                    <p class="product-price">R264.99</p>
+                    <a href="#" class="product-button">Add to Bag</a>
+                </div>
+            </div>
+            
+            <div class="product-card">
+                <div class="product-img">
+                    <img src="https://images.unsplash.com/photo-1591085686350-798c0f9faa7f?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Dior Palette">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-name">5 Couleurs Eyeshadow Palette</h3>
+                    <p class="product-price">R249.99</p>
+                    <a href="#" class="product-button">Add to Bag</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Video Section 2 -->
+    <section class="video-section" id="video2">
+        <div class="video-container">
+            <video autoplay muted loop class="section-video">
+                <source src="https://assets.mixkit.co/videos/preview/mixkit-perfume-bottle-on-a-table-4055-large.mp4" type="video/mp4">
+            </video>
+            <div class="video-overlay"></div>
+        </div>
+        <div class="video-content">
+            <h2>ICONIC FRAGRANCES</h2>
+            <p>Discover our timeless fragrances, each telling a unique story of elegance, passion, and French savoir-faire.</p>
+            <a href="#" class="cta-button">Discover Fragrances</a>
+        </div>
+    </section>
+
+    <!-- Features -->
+    <section class="features" id="features">
+        <div class="feature">
+            <i class="fas fa-shipping-fast"></i>
+            <h3>Free Shipping</h3>
+            <p>On orders over $50</p>
+        </div>
+        <div class="feature">
+            <i class="fas fa-gift"></i>
+            <h3>Gift Services</h3>
+            <p>Personalized gifts & wrapping</p>
+        </div>
+        <div class="feature">
+            <i class="fas fa-undo"></i>
+            <h3>Easy Returns</h3>
+            <p>30-day return policy</p>
+        </div>
+        <div class="feature">
+            <i class="fas fa-headset"></i>
+            <h3>Expert Advice</h3>
+            <p>Beauty consultations available</p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer" id="footer">
+        <div class="footer-content">
+            <div class="footer-column">
+                <h3>DIOR SERVICES</h3>
+                <a href="#">Delivery & Returns</a>
+                <a href="#">Payment Methods</a>
+                <a href="#">Track Your Order</a>
+                <a href="#">Store Locator</a>
+                <a href="#">Contact Us</a>
+            </div>
+            <div class="footer-column">
+                <h3>LEGAL</h3>
+                <a href="#">Terms & Conditions</a>
+                <a href="#">Privacy Policy</a>
+                <a href="#">Cookie Policy</a>
+                <a href="#">Accessibility</a>
+            </div>
+            <div class="footer-column">
+                <h3>FOLLOW US</h3>
+                <a href="#"><i class="fab fa-instagram"></i> Instagram</a>
+                <a href="#"><i class="fab fa-facebook-f"></i> Facebook</a>
+                <a href="#"><i class="fab fa-twitter"></i> X</a>
+                <a href="#"><i class="fab fa-youtube"></i> YouTube</a>
+            </div>
+            <div class="footer-column">
+                <h3>NEWSLETTER</h3>
+                <p>Subscribe to receive updates on new collections and exclusive offers.</p>
+                <div class="newsletter">
+                    <input type="email" placeholder="Your email address">
+                    <button>Subscribe</button>
+                </div>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2023 DIOR. All rights reserved. | This is a demonstration page only.</p>
+        </div>
+    </footer>
+
+    <!-- Scroll to top indicator -->
+    <div class="scroll-indicator" id="scrollIndicator">
+        <i class="fas fa-chevron-up"></i>
+    </div>
+
+    <script>
+        // Scroll-based effects
+        let lastScrollTop = 0;
+        const header = document.querySelector('.header');
+        const scrollProgress = document.querySelector('.scroll-progress');
+        const heroMedia = document.querySelector('#heroMedia');
+        const heroContent = document.querySelector('.hero-content');
+        const heroOverlay = document.querySelector('.hero-overlay');
+        
+        // Hero Media Switching
+        let isVideo = false;
+        const mediaSwitchBtn = document.getElementById('mediaSwitch');
+        const heroVideoUrl = 'https://assets.mixkit.co/videos/preview/mixkit-woman-applying-lipstick-4053-large.mp4';
+        const heroImageUrl = 'https://images.unsplash.com/photo-1500835556837-99ac94a94552?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1920&q=80';
+        
+        // Create video element
+        const videoElement = document.createElement('video');
+        videoElement.className = 'hero-video';
+        videoElement.autoplay = true;
+        videoElement.muted = true;
+        videoElement.loop = true;
+        
+        const videoSource = document.createElement('source');
+        videoSource.src = heroVideoUrl;
+        videoSource.type = 'video/mp4';
+        videoElement.appendChild(videoSource);
+        
+        function switchHeroMedia() {
+            const heroMediaContainer = document.getElementById('heroMedia');
+            
+            if (isVideo) {
+                // Switch to image
+                heroMediaContainer.innerHTML = '';
+                const img = document.createElement('img');
+                img.src = heroImageUrl;
+                img.alt = 'Dior Luxury Beauty';
+                img.className = 'hero-image';
+                img.id = 'heroImage';
+                heroMediaContainer.appendChild(img);
+                mediaSwitchBtn.innerHTML = '<i class="fas fa-video"></i> Switch to Video';
+                isVideo = false;
+            } else {
+                // Switch to video
+                heroMediaContainer.innerHTML = '';
+                heroMediaContainer.appendChild(videoElement.cloneNode(true));
+                mediaSwitchBtn.innerHTML = '<i class="fas fa-image"></i> Switch to Image';
+                isVideo = true;
+            }
+        }
+        
+        mediaSwitchBtn.addEventListener('click', switchHeroMedia);
+        
+        // Side Navigation Functionality
+        const sideNavButtons = document.querySelectorAll('.side-nav-btn');
+        const sections = document.querySelectorAll('section[id], footer[id]');
+        
+        function updateActiveNavButton() {
+            let currentSectionId = '';
+            
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop - 100;
+                const sectionHeight = section.clientHeight;
+                const scrollPosition = window.pageYOffset;
+                
+                if (scrollPosition >= sectionTop && scrollPosition < sectionTop + sectionHeight) {
+                    currentSectionId = section.id;
+                }
+            });
+            
+            sideNavButtons.forEach(btn => {
+                btn.classList.remove('active');
+                if (btn.getAttribute('data-target') === currentSectionId) {
+                    btn.classList.add('active');
+                }
+            });
+        }
+        
+        // Smooth scroll for side navigation
+        sideNavButtons.forEach(button => {
+            button.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('data-target');
+                const targetElement = document.getElementById(targetId);
+                
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+                
+                // Update active button
+                sideNavButtons.forEach(btn => btn.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+        
+        window.addEventListener('scroll', function() {
+            const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+            
+            // Scroll progress bar
+            const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (winScroll / height) * 100;
+            scrollProgress.style.width = scrolled + "%";
+            
+            // Header hide/show on scroll
+            if (scrollTop > 100) {
+                header.classList.add('scrolled');
+                
+                if (scrollTop > lastScrollTop && scrollTop > 200) {
+                    // Scrolling down - hide header
+                    header.classList.add('hidden');
+                } else {
+                    // Scrolling up - show header
+                    header.classList.remove('hidden');
+                }
+            } else {
+                header.classList.remove('scrolled');
+                header.classList.remove('hidden');
+            }
+            
+            lastScrollTop = scrollTop;
+            
+            // HERO Scroll Zoom-Out Effect
+            const shrinkPoint = 500;
+            let scaleValue = 1 - (scrollTop / shrinkPoint) * 0.3;
+            if (scaleValue < 0.75) scaleValue = 0.75;
+            
+            const heroImage = document.querySelector('.hero-image') || document.querySelector('.hero-video');
+            if (heroImage) {
+                heroImage.style.transform = `scale(${scaleValue})`;
+            }
+            
+            heroContent.style.transform = `scale(${scaleValue})`;
+            
+            let opacity = 1 - scrollTop / shrinkPoint;
+            if (opacity < 0.15) opacity = 0.15;
+            heroContent.style.opacity = opacity;
+            heroOverlay.style.opacity = opacity + 0.15;
+            
+            // Update active side nav button
+            updateActiveNavButton();
+            
+            // Scroll to top indicator
+            const scrollIndicator = document.getElementById('scrollIndicator');
+            if (scrollTop > 500) {
+                scrollIndicator.classList.add('visible');
+            } else {
+                scrollIndicator.classList.remove('visible');
+            }
+            
+            // Trigger animations on scroll
+            animateOnScroll();
+        });
+        
+        // Scroll to top functionality
+        document.getElementById('scrollIndicator').addEventListener('click', function() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+        
+        // Intersection Observer for scroll animations
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.1
+        };
+        
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    
+                    // Animate child elements with delays
+                    if (entry.target.classList.contains('product-grid')) {
+                        const productCards = entry.target.querySelectorAll('.product-card');
+                        productCards.forEach(card => {
+                            card.classList.add('visible');
+                        });
+                    }
+                    
+                    if (entry.target.classList.contains('features')) {
+                        const features = entry.target.querySelectorAll('.feature');
+                        features.forEach(feature => {
+                            feature.classList.add('visible');
+                        });
+                    }
+                    
+                    if (entry.target.classList.contains('footer-content')) {
+                        const columns = entry.target.querySelectorAll('.footer-column');
+                        columns.forEach(column => {
+                            column.classList.add('visible');
+                        });
+                    }
+                    
+                    if (entry.target.classList.contains('lifestyle-grid')) {
+                        const cards = entry.target.querySelectorAll('.lifestyle-card');
+                        cards.forEach((card, index) => {
+                            setTimeout(() => {
+                                card.classList.add('visible');
+                            }, index * 100);
+                        });
+                    }
+                }
+            });
+        }, observerOptions);
+        
+        // Observe elements for animation
+        function animateOnScroll() {
+            const elementsToAnimate = document.querySelectorAll(
+                '.video-section, .section-title, .products, .features, .footer, .product-card, .feature, .footer-column, .perfume-lifestyle, .lifestyle-card'
+            );
+            
+            elementsToAnimate.forEach(element => {
+                observer.observe(element);
+            });
+        }
+        
+        // Initialize on load
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initial header state
+            if (window.scrollY > 100) {
+                header.classList.add('scrolled');
+            }
+            
+            // Start observing elements
+            animateOnScroll();
+            
+            // Add animation classes to initial elements
+            const initialElements = document.querySelectorAll('.product-card, .feature, .footer-column, .lifestyle-card');
+            initialElements.forEach(el => {
+                observer.observe(el);
+            });
+            
+            // Initialize active side nav button
+            updateActiveNavButton();
+        });
+        
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                if (this.classList.contains('side-nav-btn')) return; // Already handled
+                
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Video play/pause on hover (for demonstration)
+        document.querySelectorAll('.section-video').forEach(video => {
+            video.addEventListener('mouseenter', function() {
+                this.play();
+            });
+        });
+    </script>
+</body>
+</html>

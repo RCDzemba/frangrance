@@ -1,0 +1,1382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DIOR | Luxury Gifts & Gift Sets</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f8f5f2;
+            color: #333;
+            overflow-x: hidden;
+        }
+        
+        /* Header */
+        .header {
+            background-color: white;
+            padding: 15px 30px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+        }
+        
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .logo {
+            font-size: 24px;
+            font-weight: 300;
+            letter-spacing: 3px;
+            color: #000;
+            text-decoration: none;
+        }
+        
+        .nav-icons {
+            display: flex;
+            gap: 20px;
+        }
+        
+        .nav-icons a {
+            color: #333;
+            text-decoration: none;
+            font-size: 16px;
+        }
+        
+        .main-nav {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            padding-top: 15px;
+        }
+        
+        .main-nav a {
+            color: #333;
+            text-decoration: none;
+            font-size: 14px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            position: relative;
+        }
+        
+        .main-nav a.active {
+            color: #8a6d3b;
+        }
+        
+        .main-nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background-color: #8a6d3b;
+            transition: width 0.3s ease;
+        }
+        
+        .main-nav a:hover::after {
+            width: 100%;
+        }
+        
+        /* Page Header */
+        .page-header {
+            margin-top: 100px;
+            text-align: center;
+            padding: 60px 30px 40px;
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), 
+                        url('https://images.unsplash.com/photo-1544164353-af168b067481?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            position: relative;
+        }
+        
+        .page-header h1 {
+            font-size: 48px;
+            font-weight: 300;
+            margin-bottom: 20px;
+            letter-spacing: 3px;
+        }
+        
+        .page-header p {
+            font-size: 18px;
+            max-width: 700px;
+            margin: 0 auto 30px;
+            line-height: 1.6;
+        }
+        
+        .header-badge {
+            position: absolute;
+            top: 30px;
+            right: 30px;
+            background-color: #8a6d3b;
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 12px;
+            letter-spacing: 1px;
+        }
+        
+        /* Gift Finder Section */
+        .gift-finder {
+            background-color: white;
+            padding: 60px 30px;
+            margin: 40px auto;
+            max-width: 1200px;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+        }
+        
+        .finder-title {
+            text-align: center;
+            font-size: 28px;
+            font-weight: 300;
+            margin-bottom: 40px;
+            letter-spacing: 2px;
+            color: #333;
+        }
+        
+        .finder-steps {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+        
+        .step {
+            flex: 1;
+            min-width: 200px;
+            text-align: center;
+            padding: 20px;
+            border: 1px solid #eee;
+            border-radius: 8px;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+        
+        .step:hover, .step.active {
+            border-color: #8a6d3b;
+            background-color: rgba(138, 109, 59, 0.05);
+        }
+        
+        .step-number {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: #f0f0f0;
+            border-radius: 50%;
+            margin-bottom: 15px;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+        
+        .step.active .step-number {
+            background-color: #8a6d3b;
+            color: white;
+        }
+        
+        .step h3 {
+            font-size: 16px;
+            margin-bottom: 10px;
+            font-weight: 500;
+        }
+        
+        .step p {
+            font-size: 14px;
+            color: #666;
+        }
+        
+        .finder-options {
+            display: none;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+        
+        .finder-options.active {
+            display: grid;
+            animation: fadeIn 0.5s;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .option-btn {
+            padding: 12px 20px;
+            background-color: white;
+            border: 1px solid #ddd;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 14px;
+            text-align: center;
+        }
+        
+        .option-btn:hover, .option-btn.active {
+            background-color: #8a6d3b;
+            color: white;
+            border-color: #8a6d3b;
+        }
+        
+        .finder-results {
+            display: none;
+            text-align: center;
+            padding: 30px;
+            background-color: #f9f9f9;
+            border-radius: 8px;
+        }
+        
+        .finder-results.active {
+            display: block;
+            animation: fadeIn 0.5s;
+        }
+        
+        .finder-results h3 {
+            font-size: 20px;
+            margin-bottom: 15px;
+            color: #333;
+        }
+        
+        .finder-action {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .btn-primary {
+            background-color: #8a6d3b;
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 4px;
+            font-size: 14px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .btn-primary:hover {
+            background-color: #a1885f;
+        }
+        
+        .btn-secondary {
+            background-color: #f0f0f0;
+            color: #333;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 4px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .btn-secondary:hover {
+            background-color: #e0e0e0;
+        }
+        
+        /* Gift Categories */
+        .categories-section {
+            padding: 60px 30px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .section-title {
+            text-align: center;
+            font-size: 28px;
+            font-weight: 300;
+            margin-bottom: 40px;
+            letter-spacing: 2px;
+            color: #333;
+        }
+        
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+        }
+        
+        .category-card {
+            position: relative;
+            height: 400px;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+            cursor: pointer;
+        }
+        
+        .category-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .category-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.7s;
+        }
+        
+        .category-card:hover .category-image {
+            transform: scale(1.05);
+        }
+        
+        .category-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            padding: 30px;
+            background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+            color: white;
+        }
+        
+        .category-overlay h3 {
+            font-size: 22px;
+            font-weight: 400;
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+        }
+        
+        .category-overlay p {
+            font-size: 14px;
+            opacity: 0.9;
+            margin-bottom: 15px;
+        }
+        
+        .category-count {
+            font-size: 12px;
+            background-color: rgba(255,255,255,0.2);
+            padding: 3px 10px;
+            border-radius: 12px;
+            display: inline-block;
+        }
+        
+        /* Personalized Gifts */
+        .personalized-gifts {
+            background-color: white;
+            padding: 80px 30px;
+            margin: 60px 0;
+        }
+        
+        .personalized-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 50px;
+            align-items: center;
+        }
+        
+        .personalized-content {
+            flex: 1;
+            min-width: 300px;
+        }
+        
+        .personalized-image {
+            flex: 1;
+            min-width: 300px;
+        }
+        
+        .personalized-image img {
+            width: 100%;
+            border-radius: 8px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+        }
+        
+        .personalized-content h2 {
+            font-size: 32px;
+            font-weight: 300;
+            margin-bottom: 20px;
+            letter-spacing: 2px;
+            color: #333;
+        }
+        
+        .personalized-content p {
+            font-size: 16px;
+            line-height: 1.6;
+            color: #666;
+            margin-bottom: 30px;
+        }
+        
+        .personalized-features {
+            list-style: none;
+            margin-bottom: 30px;
+        }
+        
+        .personalized-features li {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 15px;
+        }
+        
+        .personalized-features li i {
+            color: #8a6d3b;
+        }
+        
+        /* Gift Sets */
+        .gift-sets {
+            padding: 60px 30px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .gift-set-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .gift-set-card {
+            background-color: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .gift-set-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+        
+        .gift-set-image {
+            height: 250px;
+            width: 100%;
+            background-color: #f8f8f8;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+        
+        .gift-set-image img {
+            max-width: 80%;
+            max-height: 80%;
+            object-fit: contain;
+            transition: transform 0.5s;
+        }
+        
+        .gift-set-card:hover .gift-set-image img {
+            transform: scale(1.05);
+        }
+        
+        .gift-set-info {
+            padding: 25px;
+        }
+        
+        .gift-set-name {
+            font-size: 18px;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #333;
+        }
+        
+        .gift-set-includes {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 15px;
+            line-height: 1.5;
+            height: 60px;
+            overflow: hidden;
+        }
+        
+        .gift-set-value {
+            font-size: 12px;
+            color: #8a6d3b;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .gift-set-price {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 20px;
+        }
+        
+        .price {
+            color: #8a6d3b;
+            font-size: 20px;
+            font-weight: 500;
+        }
+        
+        .add-to-cart {
+            background-color: #333;
+            color: white;
+            padding: 10px 20px;
+            text-decoration: none;
+            font-size: 12px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            transition: background-color 0.3s;
+            border-radius: 4px;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .add-to-cart:hover {
+            background-color: #8a6d3b;
+        }
+        
+        /* Gift Message Section */
+        .gift-message {
+            background-color: #f9f7f4;
+            padding: 60px 30px;
+            margin: 60px 0;
+            text-align: center;
+        }
+        
+        .gift-message-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .gift-message h2 {
+            font-size: 28px;
+            font-weight: 300;
+            margin-bottom: 20px;
+            letter-spacing: 2px;
+            color: #333;
+        }
+        
+        .gift-message p {
+            font-size: 16px;
+            line-height: 1.6;
+            color: #666;
+            margin-bottom: 30px;
+        }
+        
+        .message-form {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+        
+        .message-form textarea {
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 14px;
+            height: 120px;
+            resize: vertical;
+            transition: border-color 0.3s;
+        }
+        
+        .message-form textarea:focus {
+            outline: none;
+            border-color: #8a6d3b;
+        }
+        
+        .checkbox-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin: 10px 0;
+        }
+        
+        /* Footer */
+        .footer {
+            background-color: #111;
+            color: #aaa;
+            padding: 60px 30px 30px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto 40px;
+        }
+        
+        .footer-column h3 {
+            color: white;
+            font-size: 16px;
+            margin-bottom: 20px;
+            font-weight: 500;
+            letter-spacing: 1px;
+        }
+        
+        .footer-column a {
+            display: block;
+            color: #aaa;
+            text-decoration: none;
+            margin-bottom: 10px;
+            font-size: 14px;
+            transition: color 0.3s;
+        }
+        
+        .footer-column a:hover {
+            color: white;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid #333;
+            font-size: 12px;
+            color: #777;
+        }
+        
+        /* Responsive */
+        @media (max-width: 992px) {
+            .personalized-container {
+                flex-direction: column;
+            }
+            
+            .personalized-content, .personalized-image {
+                width: 100%;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .main-nav {
+                display: none;
+            }
+            
+            .page-header {
+                margin-top: 80px;
+                padding: 40px 20px 30px;
+            }
+            
+            .page-header h1 {
+                font-size: 36px;
+            }
+            
+            .finder-steps {
+                flex-direction: column;
+            }
+            
+            .step {
+                min-width: 100%;
+            }
+            
+            .categories-grid, .gift-set-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .header-badge {
+                position: relative;
+                top: 0;
+                right: 0;
+                margin-top: 15px;
+                display: inline-block;
+            }
+            
+            .finder-options {
+                grid-template-columns: 1fr;
+            }
+            
+            .gift-finder, .categories-section, .personalized-gifts, .gift-sets {
+                padding: 40px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="top-nav">
+            <a href="index.html" class="logo">
+                <img src="hills-logo.png" alt="HillsCars">
+            </a>
+            <div class="nav-icons">
+                <a href="#"><i class="fas fa-search"></i></a>
+                <a href="#"><i class="far fa-user"></i></a>
+                <a href="#"><i class="far fa-heart"></i></a>
+                <a href="#"><i class="fas fa-shopping-bag"></i></a>
+            </div>
+        </div>
+        <nav class="main-nav">
+            <a href="index.html">Home</a>
+            
+            <a href="Frangrance.html">Fragrance</a>
+            <a href="best-seller.html">Best Sellers</a>
+            <a href="new-items.html">New</a>
+            <a href="#" class="active">Gifts</a>
+        </nav>
+    </header>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="header-badge">LIMITED EDITION</div>
+        <h1>DIOR GIFTS</h1>
+        <p>Discover our curated selection of luxury gift sets and personalized presents for every occasion. From fragrances to makeup collections, find the perfect gift to celebrate life's special moments.</p>
+    </section>
+
+    <!-- Gift Finder -->
+    <section class="gift-finder">
+        <h2 class="finder-title">FIND THE PERFECT GIFT</h2>
+        <div class="finder-steps">
+            <div class="step active" data-step="1">
+                <div class="step-number">1</div>
+                <h3>Recipient</h3>
+                <p>Who are you shopping for?</p>
+            </div>
+            <div class="step" data-step="2">
+                <div class="step-number">2</div>
+                <h3>Occasion</h3>
+                <p>What's the celebration?</p>
+            </div>
+            <div class="step" data-step="3">
+                <div class="step-number">3</div>
+                <h3>Budget</h3>
+                <p>Select your price range</p>
+            </div>
+            <div class="step" data-step="4">
+                <div class="step-number">4</div>
+                <h3>Gift Type</h3>
+                <p>What type of gift?</p>
+            </div>
+        </div>
+        
+        <!-- Step 1 Options -->
+        <div class="finder-options active" id="step1-options">
+            <button class="option-btn" data-value="women">For Her</button>
+            <button class="option-btn" data-value="men">For Him</button>
+            <button class="option-btn" data-value="couple">For Couple</button>
+            <button class="option-btn" data-value="mother">Mother</button>
+            <button class="option-btn" data-value="father">Father</button>
+            <button class="option-btn" data-value="friend">Friend</button>
+            <button class="option-btn" data-value="colleague">Colleague</button>
+            <button class="option-btn" data-value="anyone">Anyone</button>
+        </div>
+        
+        <!-- Step 2 Options -->
+        <div class="finder-options" id="step2-options">
+            <button class="option-btn" data-value="birthday">Birthday</button>
+            <button class="option-btn" data-value="anniversary">Anniversary</button>
+            <button class="option-btn" data-value="wedding">Wedding</button>
+            <button class="option-btn" data-value="holiday">Holiday</button>
+            <button class="option-btn" data-value="valentines">Valentine's Day</button>
+            <button class="option-btn" data-value="thankyou">Thank You</button>
+            <button class="option-btn" data-value="congrats">Congratulations</button>
+            <button class="option-btn" data-value="any">Any Occasion</button>
+        </div>
+        
+        <!-- Step 3 Options -->
+        <div class="finder-options" id="step3-options">
+            <button class="option-btn" data-value="under50">Under R200</button>
+            <button class="option-btn" data-value="50-100">R200 - R400</button>
+            <button class="option-btn" data-value="100-200">R400 - R800</button>
+            <button class="option-btn" data-value="over200">R800+</button>
+            <button class="option-btn" data-value="any">Any Budget</button>
+        </div>
+        
+        <!-- Step 4 Options -->
+        <div class="finder-options" id="step4-options">
+            <button class="option-btn" data-value="fragrance">Fragrance Set</button>
+            <button class="option-btn" data-value="makeup">Makeup Collection</button>
+            <button class="option-btn" data-value="skincare">Skincare Ritual</button>
+            <button class="option-btn" data-value="luxury">Luxury Edition</button>
+            <button class="option-btn" data-value="personalized">Personalized</button>
+            <button class="option-btn" data-value="giftcard">Gift Card</button>
+        </div>
+        
+        <!-- Results -->
+        <div class="finder-results" id="finderResults">
+            <h3>We've found the perfect gifts for you!</h3>
+            <p>Based on your selections, we recommend these curated gift options:</p>
+            <div class="finder-action">
+                <button class="btn-primary" id="viewResults">View Recommended Gifts</button>
+                <button class="btn-secondary" id="startOver">Start Over</button>
+            </div>
+        </div>
+        
+        <!-- Navigation -->
+        <div class="finder-action" id="stepNavigation">
+            <button class="btn-secondary" id="prevStep" disabled>Previous</button>
+            <button class="btn-primary" id="nextStep">Next Step</button>
+        </div>
+    </section>
+
+    <!-- Gift Categories -->
+    <section class="categories-section">
+        <h2 class="section-title">GIFT CATEGORIES</h2>
+        <div class="categories-grid">
+            <div class="category-card" data-category="fragrance">
+                <img src="https://images.unsplash.com/photo-1544441893-675973e31985?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                     alt="Fragrance Gifts" class="category-image">
+                <div class="category-overlay">
+                    <h3>FRAGRANCE GIFTS</h3>
+                    <p>Iconic perfumes and colognes in beautiful gift sets</p>
+                    <span class="category-count">24 items</span>
+                </div>
+            </div>
+            
+            <div class="category-card" data-category="makeup">
+                <img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                     alt="Makeup Gifts" class="category-image">
+                <div class="category-overlay">
+                    <h3>MAKEUP COLLECTIONS</h3>
+                    <p>Curated makeup sets for every beauty enthusiast</p>
+                    <span class="category-count">18 items</span>
+                </div>
+            </div>
+            
+            <div class="category-card" data-category="skincare">
+                <img src="https://images.unsplash.com/photo-1556228578-9c360e1d8d34?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                     alt="Skincare Gifts" class="category-image">
+                <div class="category-overlay">
+                    <h3>SKINCARE RITUALS</h3>
+                    <p>Luxurious skincare sets for a complete beauty routine</p>
+                    <span class="category-count">15 items</span>
+                </div>
+            </div>
+            
+            <div class="category-card" data-category="luxury">
+                <img src="https://images.unsplash.com/photo-1511499767150-a48a237f0083?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                     alt="Luxury Gifts" class="category-image">
+                <div class="category-overlay">
+                    <h3>LUXURY EDITIONS</h3>
+                    <p>Exclusive limited edition gift sets</p>
+                    <span class="category-count">12 items</span>
+                </div>
+            </div>
+            
+            <div class="category-card" data-category="mini">
+                <img src="https://images.unsplash.com/photo-1591085686350-798c0f9faa7f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                     alt="Mini Gifts" class="category-image">
+                <div class="category-overlay">
+                    <h3>MINI SIZE SETS</h3>
+                    <p>Discover our bestsellers in travel-friendly sizes</p>
+                    <span class="category-count">20 items</span>
+                </div>
+            </div>
+            
+            <div class="category-card" data-category="holiday">
+                <img src="https://images.unsplash.com/photo-1516550351647-1f1a5d6f0bf7?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                     alt="Holiday Gifts" class="category-image">
+                <div class="category-overlay">
+                    <h3>HOLIDAY COLLECTION</h3>
+                    <p>Special edition gifts for the festive season</p>
+                    <span class="category-count">30 items</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Personalized Gifts -->
+    <section class="personalized-gifts">
+        <div class="personalized-container">
+            <div class="personalized-content">
+                <h2>PERSONALIZED GIFTS</h2>
+                <p>Make your gift extra special with our personalization services. Add a custom message, select luxurious gift wrapping, or engrave a name on our exclusive fragrance bottles.</p>
+                
+                <ul class="personalized-features">
+                    <li><i class="fas fa-check-circle"></i> Free gift wrapping with luxury ribbon</li>
+                    <li><i class="fas fa-check-circle"></i> Custom engraved fragrance bottles</li>
+                    <li><i class="fas fa-check-circle"></i> Handwritten gift messages</li>
+                    <li><i class="fas fa-check-circle"></i> Curated gift boxes by our experts</li>
+                    <li><i class="fas fa-check-circle"></i> Complimentary sample selection</li>
+                </ul>
+                
+                <button class="btn-primary">Explore Personalization</button>
+            </div>
+            
+            <div class="personalized-image">
+                <img src="https://images.unsplash.com/photo-1531214159280-079b95d26139?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                     alt="Personalized Gift">
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Gift Sets -->
+    <section class="gift-sets">
+        <h2 class="section-title">FEATURED GIFT SETS</h2>
+        <div class="gift-set-grid">
+            <!-- Gift Set 1 -->
+            <div class="gift-set-card">
+                <div class="gift-set-image">
+                    <img src="https://images.unsplash.com/photo-1556228578-9c360e1d8d34?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" 
+                         alt="Dior J'adore Gift Set">
+                </div>
+                <div class="gift-set-info">
+                    <div class="gift-set-name">J'adore Ultimate Gift Set</div>
+                    <div class="gift-set-includes">Includes: 50ml Eau de Parfum, 30ml body lotion, 10ml travel spray, and a limited edition pouch</div>
+                    <div class="gift-set-value">
+                        <i class="fas fa-gift"></i> Value: R450 | You Save: R80
+                    </div>
+                    <div class="gift-set-price">
+                        <span class="price">R369.99</span>
+                        <button class="add-to-cart">Add to Bag</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Gift Set 2 -->
+            <div class="gift-set-card">
+                <div class="gift-set-image">
+                    <img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" 
+                         alt="Dior Lipstick Collection">
+                </div>
+                <div class="gift-set-info">
+                    <div class="gift-set-name">Rouge Dior Lipstick Collection</div>
+                    <div class="gift-set-includes">5 iconic Rouge Dior lipsticks in a limited edition case, plus a lip liner and lip gloss</div>
+                    <div class="gift-set-value">
+                        <i class="fas fa-gift"></i> Value: R350 | You Save: R60
+                    </div>
+                    <div class="gift-set-price">
+                        <span class="price">R289.99</span>
+                        <button class="add-to-cart">Add to Bag</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Gift Set 3 -->
+            <div class="gift-set-card">
+                <div class="gift-set-image">
+                    <img src="https://images.unsplash.com/photo-1541643600914-78b084683601?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" 
+                         alt="Sauvage Gift Set">
+                </div>
+                <div class="gift-set-info">
+                    <div class="gift-set-name">Sauvage Essential Set</div>
+                    <div class="gift-set-includes">100ml Eau de Toilette, 75ml aftershave balm, and a travel-sized deodorant spray</div>
+                    <div class="gift-set-value">
+                        <i class="fas fa-gift"></i> Value: R380 | You Save: R70
+                    </div>
+                    <div class="gift-set-price">
+                        <span class="price">R309.99</span>
+                        <button class="add-to-cart">Add to Bag</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Gift Set 4 -->
+            <div class="gift-set-card">
+                <div class="gift-set-image">
+                    <img src="https://images.unsplash.com/photo-1590736969956-6d9c2a8d6971?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" 
+                         alt="Beauty Discovery Set">
+                </div>
+                <div class="gift-set-info">
+                    <div class="gift-set-name">Dior Beauty Discovery Set</div>
+                    <div class="gift-set-includes">Mini versions of 8 Dior bestsellers including foundation, mascara, lipstick, and perfume</div>
+                    <div class="gift-set-value">
+                        <i class="fas fa-gift"></i> Value: R280 | You Save: R50
+                    </div>
+                    <div class="gift-set-price">
+                        <span class="price">R229.99</span>
+                        <button class="add-to-cart">Add to Bag</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Gift Set 5 -->
+            <div class="gift-set-card">
+                <div class="gift-set-image">
+                    <img src="https://images.unsplash.com/photo-1523293182086-7651a899d37f?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" 
+                         alt="Luxury Fragrance Duo">
+                </div>
+                <div class="gift-set-info">
+                    <div class="gift-set-name">Luxury Fragrance Duo</div>
+                    <div class="gift-set-includes">J'adore 30ml and Sauvage 30ml in an elegant gift box, perfect for couples</div>
+                    <div class="gift-set-value">
+                        <i class="fas fa-gift"></i> Value: R320 | You Save: R55
+                    </div>
+                    <div class="gift-set-price">
+                        <span class="price">R264.99</span>
+                        <button class="add-to-cart">Add to Bag</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Gift Set 6 -->
+            <div class="gift-set-card">
+                <div class="gift-set-image">
+                    <img src="https://images.unsplash.com/photo-1516550351647-1f1a5d6f0bf7?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" 
+                         alt="Skincare Ritual Set">
+                </div>
+                <div class="gift-set-info">
+                    <div class="gift-set-name">Prestige Skincare Ritual</div>
+                    <div class="gift-set-includes">Complete skincare routine with cleanser, serum, eye cream, and moisturizer</div>
+                    <div class="gift-set-value">
+                        <i class="fas fa-gift"></i> Value: R520 | You Save: R100
+                    </div>
+                    <div class="gift-set-price">
+                        <span class="price">R419.99</span>
+                        <button class="add-to-cart">Add to Bag</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gift Message -->
+    <section class="gift-message">
+        <div class="gift-message-container">
+            <h2>ADD A PERSONAL TOUCH</h2>
+            <p>Include a heartfelt message with your gift. We'll handwrite it on a luxury card and include it with your order at no additional cost.</p>
+            
+            <form class="message-form">
+                <textarea placeholder="Write your personal gift message here... (Max 200 characters)"></textarea>
+                
+                <div class="checkbox-container">
+                    <input type="checkbox" id="giftWrapping">
+                    <label for="giftWrapping">Add luxury gift wrapping (R20)</label>
+                </div>
+                
+                <div class="checkbox-container">
+                    <input type="checkbox" id="keepPrice">
+                    <label for="keepPrice">Hide price on receipt</label>
+                </div>
+                
+                <button type="button" class="btn-primary">Add to Gift Options</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-column">
+                <h3>DIOR SERVICES</h3>
+                <a href="#">Gift Wrapping</a>
+                <a href="#">Gift Cards</a>
+                <a href="#">Personalization</a>
+                <a href="#">Delivery & Returns</a>
+                <a href="#">Contact Us</a>
+            </div>
+            <div class="footer-column">
+                <h3>GIFT GUIDES</h3>
+                <a href="#">For Her</a>
+                <a href="#">For Him</a>
+                <a href="#">Holiday Gifts</a>
+                <a href="#">Luxury Gifts</a>
+                <a href="#">Last Minute Gifts</a>
+            </div>
+            <div class="footer-column">
+                <h3>FOLLOW US</h3>
+                <a href="#"><i class="fab fa-instagram"></i> Instagram</a>
+                <a href="#"><i class="fab fa-facebook-f"></i> Facebook</a>
+                <a href="#"><i class="fab fa-twitter"></i> X</a>
+                <a href="#"><i class="fab fa-youtube"></i> YouTube</a>
+            </div>
+            <div class="footer-column">
+                <h3>GIFT SUBSCRIPTIONS</h3>
+                <p>Give the gift that keeps on giving with our seasonal beauty subscription boxes.</p>
+                <div class="newsletter">
+                    <input type="email" placeholder="Your email address">
+                    <button>Learn More</button>
+                </div>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2023 DIOR. All rights reserved. | This is a demonstration page only.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Gift Finder Functionality
+        let currentStep = 1;
+        const totalSteps = 4;
+        const selectedOptions = {
+            recipient: null,
+            occasion: null,
+            budget: null,
+            giftType: null
+        };
+        
+        // DOM Elements
+        const steps = document.querySelectorAll('.step');
+        const stepOptions = document.querySelectorAll('.finder-options');
+        const optionButtons = document.querySelectorAll('.option-btn');
+        const prevBtn = document.getElementById('prevStep');
+        const nextBtn = document.getElementById('nextStep');
+        const viewResultsBtn = document.getElementById('viewResults');
+        const startOverBtn = document.getElementById('startOver');
+        const stepNavigation = document.getElementById('stepNavigation');
+        const finderResults = document.getElementById('finderResults');
+        const categoryCards = document.querySelectorAll('.category-card');
+        const addToCartButtons = document.querySelectorAll('.add-to-cart');
+        
+        // Initialize the gift finder
+        document.addEventListener('DOMContentLoaded', function() {
+            setupGiftFinder();
+            setupEventListeners();
+        });
+        
+        function setupGiftFinder() {
+            // Show first step options
+            showStep(currentStep);
+            updateNavigation();
+        }
+        
+        function setupEventListeners() {
+            // Step click events
+            steps.forEach(step => {
+                step.addEventListener('click', function() {
+                    const stepNumber = parseInt(this.dataset.step);
+                    if (stepNumber <= currentStep) {
+                        currentStep = stepNumber;
+                        showStep(currentStep);
+                        updateNavigation();
+                    }
+                });
+            });
+            
+            // Option button clicks
+            optionButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    // Remove active class from all buttons in current step
+                    const currentOptions = document.getElementById(`step${currentStep}-options`);
+                    currentOptions.querySelectorAll('.option-btn').forEach(btn => {
+                        btn.classList.remove('active');
+                    });
+                    
+                    // Add active class to clicked button
+                    this.classList.add('active');
+                    
+                    // Save selection
+                    const stepKey = getStepKey(currentStep);
+                    selectedOptions[stepKey] = this.dataset.value;
+                    
+                    // Enable next button
+                    nextBtn.disabled = false;
+                });
+            });
+            
+            // Navigation buttons
+            prevBtn.addEventListener('click', goToPreviousStep);
+            nextBtn.addEventListener('click', goToNextStep);
+            
+            // Results buttons
+            viewResultsBtn.addEventListener('click', function() {
+                alert('Based on your selections, we recommend our "J\'adore Ultimate Gift Set" and "Dior Beauty Discovery Set". These gifts match your criteria perfectly!');
+                // In a real implementation, this would filter and show matching gifts
+            });
+            
+            startOverBtn.addEventListener('click', function() {
+                resetGiftFinder();
+            });
+            
+            // Category card clicks
+            categoryCards.forEach(card => {
+                card.addEventListener('click', function() {
+                    const category = this.dataset.category;
+                    filterByCategory(category);
+                });
+            });
+            
+            // Add to cart buttons
+            addToCartButtons.forEach(button => {
+                button.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    const giftSetName = this.closest('.gift-set-card').querySelector('.gift-set-name').textContent;
+                    alert(`Added "${giftSetName}" to your shopping bag!`);
+                });
+            });
+            
+            // Gift message form
+            const messageForm = document.querySelector('.message-form');
+            const messageTextarea = messageForm.querySelector('textarea');
+            const addToGiftOptionsBtn = messageForm.querySelector('button');
+            
+            addToGiftOptionsBtn.addEventListener('click', function() {
+                const message = messageTextarea.value.trim();
+                const giftWrapping = messageForm.querySelector('#giftWrapping').checked;
+                
+                if (message) {
+                    let alertMsg = `Your gift message "${message}" has been saved.`;
+                    if (giftWrapping) {
+                        alertMsg += "\nLuxury gift wrapping has been added to your order.";
+                    }
+                    alert(alertMsg);
+                } else {
+                    alert('Please write a gift message before adding to gift options.');
+                }
+            });
+        }
+        
+        function showStep(stepNumber) {
+            // Update active step
+            steps.forEach(step => {
+                step.classList.remove('active');
+                if (parseInt(step.dataset.step) === stepNumber) {
+                    step.classList.add('active');
+                }
+            });
+            
+            // Show options for current step
+            stepOptions.forEach(options => {
+                options.classList.remove('active');
+            });
+            
+            const currentOptions = document.getElementById(`step${stepNumber}-options`);
+            if (currentOptions) {
+                currentOptions.classList.add('active');
+            }
+        }
+        
+        function getStepKey(stepNumber) {
+            switch(stepNumber) {
+                case 1: return 'recipient';
+                case 2: return 'occasion';
+                case 3: return 'budget';
+                case 4: return 'giftType';
+                default: return null;
+            }
+        }
+        
+        function goToPreviousStep() {
+            if (currentStep > 1) {
+                currentStep--;
+                showStep(currentStep);
+                updateNavigation();
+            }
+        }
+        
+        function goToNextStep() {
+            const stepKey = getStepKey(currentStep);
+            
+            // Check if an option is selected for current step
+            if (!selectedOptions[stepKey]) {
+                alert('Please select an option before proceeding.');
+                return;
+            }
+            
+            if (currentStep < totalSteps) {
+                currentStep++;
+                showStep(currentStep);
+                updateNavigation();
+            }
+            
+            // If this is the last step, show results
+            if (currentStep === totalSteps) {
+                setTimeout(() => {
+                    stepNavigation.style.display = 'none';
+                    finderResults.classList.add('active');
+                    
+                    // Generate recommendation text based on selections
+                    const recommendationText = generateRecommendation();
+                    finderResults.querySelector('p').textContent = recommendationText;
+                }, 500);
+            }
+        }
+        
+        function updateNavigation() {
+            // Update previous button
+            prevBtn.disabled = currentStep === 1;
+            
+            // Update next button text
+            if (currentStep === totalSteps) {
+                nextBtn.textContent = 'Find Gifts';
+            } else {
+                nextBtn.textContent = 'Next Step';
+            }
+            
+            // Reset next button state
+            const stepKey = getStepKey(currentStep);
+            nextBtn.disabled = !selectedOptions[stepKey];
+            
+            // Show/hide results
+            if (currentStep < totalSteps) {
+                stepNavigation.style.display = 'flex';
+                finderResults.classList.remove('active');
+            }
+        }
+        
+        function resetGiftFinder() {
+            currentStep = 1;
+            
+            // Reset selections
+            for (let key in selectedOptions) {
+                selectedOptions[key] = null;
+            }
+            
+            // Reset UI
+            optionButtons.forEach(btn => btn.classList.remove('active'));
+            steps.forEach(step => step.classList.remove('active'));
+            
+            // Show first step
+            showStep(currentStep);
+            updateNavigation();
+            
+            // Show navigation, hide results
+            stepNavigation.style.display = 'flex';
+            finderResults.classList.remove('active');
+        }
+        
+        function generateRecommendation() {
+            let recommendation = "Based on your selections, we recommend ";
+            
+            const recipient = selectedOptions.recipient;
+            const occasion = selectedOptions.occasion;
+            const budget = selectedOptions.budget;
+            
+            if (recipient === 'women' || recipient === 'mother') {
+                recommendation += "our 'J'adore Ultimate Gift Set' and 'Rouge Dior Lipstick Collection'. ";
+            } else if (recipient === 'men' || recipient === 'father') {
+                recommendation += "our 'Sauvage Essential Set' and 'Luxury Fragrance Duo'. ";
+            } else if (recipient === 'couple') {
+                recommendation += "our 'Luxury Fragrance Duo' featuring both J'adore and Sauvage. ";
+            } else {
+                recommendation += "our 'Dior Beauty Discovery Set' which has something for everyone. ";
+            }
+            
+            if (budget === 'under50') {
+                recommendation += "These options are within your budget and offer excellent value.";
+            } else if (budget === 'over200') {
+                recommendation += "These premium options reflect your generous budget.";
+            } else {
+                recommendation += "These thoughtfully curated gifts match your criteria perfectly!";
+            }
+            
+            return recommendation;
+        }
+        
+        function filterByCategory(category) {
+            // In a real implementation, this would filter the displayed gifts
+            // For this demo, we'll show an alert and scroll to gift sets
+            let categoryName = "";
+            
+            switch(category) {
+                case 'fragrance': categoryName = "Fragrance Gifts"; break;
+                case 'makeup': categoryName = "Makeup Collections"; break;
+                case 'skincare': categoryName = "Skincare Rituals"; break;
+                case 'luxury': categoryName = "Luxury Editions"; break;
+                case 'mini': categoryName = "Mini Size Sets"; break;
+                case 'holiday': categoryName = "Holiday Collection"; break;
+            }
+            
+            alert(`Showing ${categoryName}. In a full implementation, this would filter the gift sets below.`);
+            
+            // Scroll to gift sets section
+            document.querySelector('.gift-sets').scrollIntoView({ 
+                behavior: 'smooth' 
+            });
+        }
+    </script>
+</body>
+</html>

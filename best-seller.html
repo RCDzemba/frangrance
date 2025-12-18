@@ -1,0 +1,1260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DIOR | Best Sellers</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f8f5f2;
+            color: #333;
+            overflow-x: hidden;
+        }
+        
+        /* Scroll progress bar */
+        .scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 0%;
+            height: 3px;
+            background-color: #8a6d3b;
+            z-index: 2000;
+            transition: width 0.1s;
+        }
+        
+        /* Header */
+        .header {
+            background-color: white;
+            padding: 15px 30px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            transition: all 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            transform: translateY(0);
+        }
+        
+        .header.hidden {
+            transform: translateY(-100%);
+        }
+        
+        .header.scrolled {
+            padding: 10px 30px;
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+        
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #eee;
+            transition: padding-bottom 0.3s;
+        }
+        
+        .header.scrolled .top-nav {
+            padding-bottom: 10px;
+        }
+        
+        .logo {
+            font-size: 24px;
+            font-weight: 300;
+            letter-spacing: 3px;
+            color: #000;
+            text-decoration: none;
+            transition: font-size 0.3s;
+        }
+        
+        .header.scrolled .logo {
+            font-size: 20px;
+        }
+        
+        .nav-icons {
+            display: flex;
+            gap: 20px;
+        }
+        
+        .nav-icons a {
+            color: #333;
+            text-decoration: none;
+            font-size: 16px;
+            transition: font-size 0.3s;
+        }
+        
+        .header.scrolled .nav-icons a {
+            font-size: 14px;
+        }
+        
+        .main-nav {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            padding-top: 15px;
+            transition: padding-top 0.3s, opacity 0.3s;
+        }
+        
+        .header.scrolled .main-nav {
+            padding-top: 10px;
+            opacity: 0.9;
+        }
+        
+        .main-nav a {
+            color: #333;
+            text-decoration: none;
+            font-size: 14px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            transition: font-size 0.3s;
+            position: relative;
+        }
+        
+        .header.scrolled .main-nav a {
+            font-size: 12px;
+        }
+        
+        .main-nav a.active {
+            color: #8a6d3b;
+        }
+        
+        .main-nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background-color: #8a6d3b;
+            transition: width 0.3s ease;
+        }
+        
+        .main-nav a:hover::after,
+        .main-nav a.active::after {
+            width: 100%;
+        }
+        
+        /* Page Hero */
+        .page-hero {
+            height: 60vh;
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), 
+                        url('https://images.unsplash.com/photo-1596462502278-27bfdc403348?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            margin-top: 80px;
+            margin-bottom: 60px;
+        }
+        
+        .page-hero-content {
+            max-width: 800px;
+            padding: 0 20px;
+        }
+        
+        .page-hero h1 {
+            font-size: 48px;
+            font-weight: 300;
+            letter-spacing: 3px;
+            margin-bottom: 20px;
+            opacity: 0;
+            animation: fadeInUp 1s 0.3s forwards;
+        }
+        
+        .page-hero p {
+            font-size: 18px;
+            opacity: 0;
+            animation: fadeInUp 1s 0.6s forwards;
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* Filter Section */
+        .filter-section {
+            max-width: 1200px;
+            margin: 0 auto 50px;
+            padding: 0 30px;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 1s, transform 1s;
+        }
+        
+        .filter-section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .filter-title {
+            font-size: 16px;
+            color: #666;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .filter-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 30px;
+        }
+        
+        .filter-btn {
+            padding: 10px 20px;
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 14px;
+            color: #333;
+        }
+        
+        .filter-btn:hover,
+        .filter-btn.active {
+            background-color: #8a6d3b;
+            color: white;
+            border-color: #8a6d3b;
+        }
+        
+        .sort-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .sort-select {
+            padding: 10px 15px;
+            border: 1px solid #ddd;
+            background: white;
+            border-radius: 4px;
+            font-size: 14px;
+            color: #333;
+        }
+        
+        /* Products Grid */
+        .best-sellers-section {
+            padding: 0 30px 100px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .best-sellers-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+        
+        .best-seller-card {
+            background-color: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            transition: transform 0.3s, box-shadow 0.3s;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        
+        .best-seller-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .best-seller-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
+        
+        .best-seller-badge {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background-color: #8a6d3b;
+            color: white;
+            padding: 5px 15px;
+            font-size: 12px;
+            border-radius: 20px;
+            z-index: 2;
+        }
+        
+        .best-seller-img {
+            height: 350px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: white;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .best-seller-img img {
+            max-width: 80%;
+            max-height: 80%;
+            object-fit: contain;
+            transition: transform 0.5s;
+        }
+        
+        .best-seller-card:hover .best-seller-img img {
+            transform: scale(1.05);
+        }
+        
+        .best-seller-info {
+            padding: 25px;
+        }
+        
+        .best-seller-category {
+            color: #8a6d3b;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+        }
+        
+        .best-seller-name {
+            font-size: 18px;
+            margin-bottom: 10px;
+            font-weight: 500;
+            color: #333;
+        }
+        
+        .best-seller-description {
+            color: #666;
+            font-size: 14px;
+            line-height: 1.5;
+            margin-bottom: 20px;
+            height: 60px;
+            overflow: hidden;
+        }
+        
+        .best-seller-price {
+            color: #333;
+            font-size: 18px;
+            font-weight: 500;
+            margin-bottom: 20px;
+        }
+        
+        .best-seller-button {
+            background-color: #333;
+            color: white;
+            padding: 12px 30px;
+            text-decoration: none;
+            font-size: 13px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            display: inline-block;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+            width: 100%;
+            text-align: center;
+        }
+        
+        .best-seller-button:hover {
+            background-color: #8a6d3b;
+        }
+        
+        .rating {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            margin-bottom: 15px;
+        }
+        
+        .rating i {
+            color: #ffc107;
+            font-size: 14px;
+        }
+        
+        /* Stats Banner */
+        .stats-banner {
+            background-color: white;
+            padding: 60px 30px;
+            margin: 80px 0;
+            text-align: center;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 1s, transform 1s;
+        }
+        
+        .stats-banner.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        
+        .stat-item {
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-size: 48px;
+            font-weight: 300;
+            color: #8a6d3b;
+            margin-bottom: 10px;
+        }
+        
+        .stat-label {
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #666;
+        }
+        
+        /* Featured Collection */
+        .featured-collection {
+            padding: 80px 30px;
+            background-color: #f9f7f4;
+            margin-bottom: 80px;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 1s, transform 1s;
+        }
+        
+        .featured-collection.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .collection-title {
+            text-align: center;
+            font-size: 32px;
+            font-weight: 300;
+            margin-bottom: 50px;
+            letter-spacing: 2px;
+            color: #333;
+        }
+        
+        .collection-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .collection-card {
+            text-align: center;
+        }
+        
+        .collection-img {
+            height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+        
+        .collection-img img {
+            max-width: 80%;
+            max-height: 80%;
+            object-fit: contain;
+        }
+        
+        .collection-card h3 {
+            font-size: 18px;
+            margin-bottom: 10px;
+            font-weight: 500;
+        }
+        
+        /* Footer */
+        .footer {
+            background-color: #111;
+            color: #aaa;
+            padding: 60px 30px 30px;
+            opacity: 0;
+            transform: translateY(50px);
+            transition: opacity 1s, transform 1s;
+        }
+        
+        .footer.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto 40px;
+        }
+        
+        .footer-column {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.5s, transform 0.5s;
+        }
+        
+        .footer-column.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .footer-column:nth-child(1) { transition-delay: 0.1s; }
+        .footer-column:nth-child(2) { transition-delay: 0.2s; }
+        .footer-column:nth-child(3) { transition-delay: 0.3s; }
+        .footer-column:nth-child(4) { transition-delay: 0.4s; }
+        
+        .footer-column h3 {
+            color: white;
+            font-size: 16px;
+            margin-bottom: 20px;
+            font-weight: 500;
+            letter-spacing: 1px;
+        }
+        
+        .footer-column a {
+            display: block;
+            color: #aaa;
+            text-decoration: none;
+            margin-bottom: 10px;
+            font-size: 14px;
+            transition: color 0.3s;
+        }
+        
+        .footer-column a:hover {
+            color: white;
+        }
+        
+        .newsletter {
+            margin-top: 20px;
+        }
+        
+        .newsletter input {
+            padding: 10px;
+            width: 100%;
+            margin-bottom: 10px;
+            background-color: #222;
+            border: 1px solid #444;
+            color: white;
+            transition: border-color 0.3s;
+        }
+        
+        .newsletter input:focus {
+            outline: none;
+            border-color: #8a6d3b;
+        }
+        
+        .newsletter button {
+            background-color: #8a6d3b;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            width: 100%;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .newsletter button:hover {
+            background-color: #a1885f;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid #333;
+            font-size: 12px;
+            color: #777;
+        }
+        
+        /* Scroll indicator */
+        .scroll-indicator {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.9);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 999;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .scroll-indicator.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .scroll-indicator:hover {
+            background-color: white;
+            transform: translateY(-5px);
+        }
+        
+        /* Back to Main Link */
+        .back-to-main {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            background-color: rgba(255, 255, 255, 0.9);
+            padding: 10px 20px;
+            border-radius: 25px;
+            text-decoration: none;
+            color: #333;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s;
+            z-index: 998;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .back-to-main:hover {
+            background-color: white;
+            transform: translateY(-2px);
+            color: #8a6d3b;
+        }
+        
+        @media (max-width: 768px) {
+            .page-hero {
+                height: 50vh;
+                margin-top: 70px;
+            }
+            
+            .page-hero h1 {
+                font-size: 36px;
+            }
+            
+            .page-hero p {
+                font-size: 16px;
+            }
+            
+            .best-sellers-grid {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+                gap: 30px;
+            }
+            
+            .filter-buttons {
+                justify-content: center;
+            }
+            
+            .sort-container {
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+            
+            .main-nav {
+                display: none;
+            }
+            
+            .header {
+                padding: 10px 20px;
+            }
+            
+            .header.scrolled {
+                padding: 8px 20px;
+            }
+            
+            .back-to-main {
+                left: 15px;
+                bottom: 15px;
+                padding: 8px 15px;
+                font-size: 12px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .best-sellers-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Scroll Progress Bar -->
+    <div class="scroll-progress"></div>
+    
+    <!-- Header -->
+    <header class="header">
+        <div class="top-nav">
+            <a href="index.html" class="logo">
+                <img src="hills-logo.png" alt="HillsCars">
+            </a>
+            <div class="nav-icons">
+                <a href="#"><i class="fas fa-search"></i></a>
+                <a href="#"><i class="far fa-user"></i></a>
+                <a href="#"><i class="far fa-heart"></i></a>
+                <a href="#"><i class="fas fa-shopping-bag"></i></a>
+            </div>
+        </div>
+        <nav class="main-nav">
+            <a href="index.html">Home</a>
+            
+            <a href="Frangrance.html">Fragrance</a>
+            <a href="best-sellers.html" class="active">Best Sellers</a>
+            <a href="new-items.html">New</a>
+            <a href="#">Gifts</a>
+        </nav>
+    </header>
+
+    <!-- Page Hero -->
+    <section class="page-hero">
+        <div class="page-hero-content">
+            <h1>BEST SELLERS</h1>
+            <p>Discover our most beloved products, cherished by beauty enthusiasts worldwide. These iconic creations represent the pinnacle of Dior's craftsmanship and innovation.</p>
+        </div>
+    </section>
+
+    <!-- Filter Section -->
+    <section class="filter-section" id="filters">
+        <div class="filter-title">Filter by Category</div>
+        <div class="filter-buttons">
+            <button class="filter-btn active" data-filter="all">All Products</button>
+            <button class="filter-btn" data-filter="makeup">Makeup</button>
+            <button class="filter-btn" data-filter="skincare">Skincare</button>
+            <button class="filter-btn" data-filter="fragrance">Fragrance</button>
+            <button class="filter-btn" data-filter="men">Men's Collection</button>
+        </div>
+        
+        <div class="sort-container">
+            <div class="filter-title">Sort by:</div>
+            <select class="sort-select" id="sortSelect">
+                <option value="popularity">Most Popular</option>
+                <option value="price-low">Price: Low to High</option>
+                <option value="price-high">Price: High to Low</option>
+                <option value="rating">Highest Rated</option>
+                <option value="newest">Newest Arrivals</option>
+            </select>
+        </div>
+    </section>
+
+    <!-- Best Sellers Grid -->
+    <section class="best-sellers-section">
+        <div class="best-sellers-grid" id="productsGrid">
+            <!-- Product 1 -->
+            <div class="best-seller-card" data-category="makeup" data-rating="5" data-price="249.99">
+                <div class="best-seller-badge">#1 Best Seller</div>
+                <div class="best-seller-img">
+                    <img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Rouge Dior Lipstick">
+                </div>
+                <div class="best-seller-info">
+                    <div class="best-seller-category">Makeup • Lipstick</div>
+                    <h3 class="best-seller-name">Rouge Dior Lipstick</h3>
+                    <div class="rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <span>(4,832 reviews)</span>
+                    </div>
+                    <p class="best-seller-description">Our iconic lipstick with satin finish and 16-hour wear. Infused with pomegranate extract for hydration.</p>
+                    <div class="best-seller-price">R249.99</div>
+                    <a href="#" class="best-seller-button">Add to Bag</a>
+                </div>
+            </div>
+            
+            <!-- Product 2 -->
+            <div class="best-seller-card" data-category="fragrance" data-rating="5" data-price="229.99">
+                <div class="best-seller-badge">#2 Best Seller</div>
+                <div class="best-seller-img">
+                    <img src="https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="J'adore Eau de Parfum">
+                </div>
+                <div class="best-seller-info">
+                    <div class="best-seller-category">Fragrance • Women</div>
+                    <h3 class="best-seller-name">J'adore Eau de Parfum</h3>
+                    <div class="rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star-half-alt"></i>
+                        <span>(3,921 reviews)</span>
+                    </div>
+                    <p class="best-seller-description">The iconic fragrance that celebrates femininity with notes of ylang-ylang, rose, and jasmine.</p>
+                    <div class="best-seller-price">R229.99</div>
+                    <a href="#" class="best-seller-button">Add to Bag</a>
+                </div>
+            </div>
+            
+            <!-- Product 3 -->
+            <div class="best-seller-card" data-category="makeup" data-rating="4.5" data-price="264.99">
+                <div class="best-seller-badge">#3 Best Seller</div>
+                <div class="best-seller-img">
+                    <img src="https://images.unsplash.com/photo-1556228578-9c360e1d8d34?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Forever Foundation">
+                </div>
+                <div class="best-seller-info">
+                    <div class="best-seller-category">Makeup • Foundation</div>
+                    <h3 class="best-seller-name">Forever Foundation</h3>
+                    <div class="rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="far fa-star"></i>
+                        <span>(2,745 reviews)</span>
+                    </div>
+                    <p class="best-seller-description">24-hour wear foundation with natural matte finish. Lightweight texture with SPF 35 protection.</p>
+                    <div class="best-seller-price">R264.99</div>
+                    <a href="#" class="best-seller-button">Add to Bag</a>
+                </div>
+            </div>
+            
+            <!-- Product 4 -->
+            <div class="best-seller-card" data-category="fragrance" data-rating="4.5" data-price="235.99">
+                <div class="best-seller-badge">Top Seller</div>
+                <div class="best-seller-img">
+                    <img src="https://images.unsplash.com/photo-1523293182086-7651a899d37f?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Sauvage Eau de Toilette">
+                </div>
+                <div class="best-seller-info">
+                    <div class="best-seller-category">Fragrance • Men</div>
+                    <h3 class="best-seller-name">Sauvage Eau de Toilette</h3>
+                    <div class="rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="far fa-star"></i>
+                        <span>(3,210 reviews)</span>
+                    </div>
+                    <p class="best-seller-description">A fresh, spicy fragrance with notes of bergamot, ambroxan, and Sichuan pepper.</p>
+                    <div class="best-seller-price">R235.99</div>
+                    <a href="#" class="best-seller-button">Add to Bag</a>
+                </div>
+            </div>
+            
+            <!-- Product 5 -->
+            <div class="best-seller-card" data-category="makeup" data-rating="5" data-price="249.99">
+                <div class="best-seller-badge">Top Seller</div>
+                <div class="best-seller-img">
+                    <img src="https://images.unsplash.com/photo-1591085686350-798c0f9faa7f?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="5 Couleurs Eyeshadow Palette">
+                </div>
+                <div class="best-seller-info">
+                    <div class="best-seller-category">Makeup • Eyeshadow</div>
+                    <h3 class="best-seller-name">5 Couleurs Eyeshadow Palette</h3>
+                    <div class="rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <span>(2,983 reviews)</span>
+                    </div>
+                    <p class="best-seller-description">Iconic 5-shade palette with matte, satin, and shimmer finishes. Highly pigmented and blendable.</p>
+                    <div class="best-seller-price">R249.99</div>
+                    <a href="#" class="best-seller-button">Add to Bag</a>
+                </div>
+            </div>
+            
+            <!-- Product 6 -->
+            <div class="best-seller-card" data-category="skincare" data-rating="4.5" data-price="299.99">
+                <div class="best-seller-badge">Top Seller</div>
+                <div class="best-seller-img">
+                    <img src="https://images.unsplash.com/photo-1556228579-3f80d8e5b3ae?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Capture Totale Serum">
+                </div>
+                <div class="best-seller-info">
+                    <div class="best-seller-category">Skincare • Serum</div>
+                    <h3 class="best-seller-name">Capture Totale Serum</h3>
+                    <div class="rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="far fa-star"></i>
+                        <span>(1,842 reviews)</span>
+                    </div>
+                    <p class="best-seller-description">Age-defying serum with flower stem cell technology for visibly plumper, smoother skin.</p>
+                    <div class="best-seller-price">R299.99</div>
+                    <a href="#" class="best-seller-button">Add to Bag</a>
+                </div>
+            </div>
+            
+            <!-- Product 7 -->
+            <div class="best-seller-card" data-category="fragrance" data-rating="4" data-price="215.99">
+                <div class="best-seller-badge">Top Seller</div>
+                <div class="best-seller-img">
+                    <img src="https://images.unsplash.com/photo-1516550351647-1f1a5d6f0bf7?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Miss Dior Eau de Parfum">
+                </div>
+                <div class="best-seller-info">
+                    <div class="best-seller-category">Fragrance • Women</div>
+                    <h3 class="best-seller-name">Miss Dior Eau de Parfum</h3>
+                    <div class="rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="far fa-star"></i>
+                        <span>(2,654 reviews)</span>
+                    </div>
+                    <p class="best-seller-description">A romantic, charming scent with notes of bergamot, rose, and patchouli for the free spirit.</p>
+                    <div class="best-seller-price">R215.99</div>
+                    <a href="#" class="best-seller-button">Add to Bag</a>
+                </div>
+            </div>
+            
+            <!-- Product 8 -->
+            <div class="best-seller-card" data-category="makeup" data-rating="5" data-price="189.99">
+                <div class="best-seller-badge">Top Seller</div>
+                <div class="best-seller-img">
+                    <img src="https://images.unsplash.com/photo-1572635148818-ef6fd43549e1?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Diorshow Mascara">
+                </div>
+                <div class="best-seller-info">
+                    <div class="best-seller-category">Makeup • Mascara</div>
+                    <h3 class="best-seller-name">Diorshow Mascara</h3>
+                    <div class="rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <span>(4,120 reviews)</span>
+                    </div>
+                    <p class="best-seller-description">Iconic mascara for dramatic volume and length. Smudge-proof and flake-free formula.</p>
+                    <div class="best-seller-price">R189.99</div>
+                    <a href="#" class="best-seller-button">Add to Bag</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Banner -->
+    <section class="stats-banner" id="stats">
+        <div class="stats-grid">
+            <div class="stat-item">
+                <div class="stat-number">10M+</div>
+                <div class="stat-label">Products Sold Worldwide</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">4.9</div>
+                <div class="stat-label">Average Customer Rating</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">150+</div>
+                <div class="stat-label">Countries Served</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">75</div>
+                <div class="stat-label">Years of Excellence</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Collection -->
+    <section class="featured-collection" id="featured">
+        <h2 class="collection-title">YOU MAY ALSO LIKE</h2>
+        <div class="collection-grid">
+            <div class="collection-card">
+                <div class="collection-img">
+                    <img src="https://images.unsplash.com/photo-1556228453-efd6c1ff04f6?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="New Arrivals">
+                </div>
+                <h3>New Arrivals</h3>
+                <p>Discover our latest innovations</p>
+            </div>
+            <div class="collection-card">
+                <div class="collection-img">
+                    <img src="https://images.unsplash.com/photo-1519415711936-54d16b45c7b5?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Gift Sets">
+                </div>
+                <h3>Gift Sets</h3>
+                <p>Perfect presents for every occasion</p>
+            </div>
+            <div class="collection-card">
+                <div class="collection-img">
+                    <img src="https://images.unsplash.com/photo-1526947425960-945c6e72858f?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Skincare Essentials">
+                </div>
+                <h3>Skincare Essentials</h3>
+                <p>Transform your skincare routine</p>
+            </div>
+            <div class="collection-card">
+                <div class="collection-img">
+                    <img src="https://images.unsplash.com/photo-1588514912908-8f5891714f8d?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Luxury Fragrances">
+                </div>
+                <h3>Luxury Fragrances</h3>
+                <p>Iconic scents for every personality</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer" id="footer">
+        <div class="footer-content">
+            <div class="footer-column">
+                <h3>DIOR SERVICES</h3>
+                <a href="#">Delivery & Returns</a>
+                <a href="#">Payment Methods</a>
+                <a href="#">Track Your Order</a>
+                <a href="#">Store Locator</a>
+                <a href="#">Contact Us</a>
+            </div>
+            <div class="footer-column">
+                <h3>LEGAL</h3>
+                <a href="#">Terms & Conditions</a>
+                <a href="#">Privacy Policy</a>
+                <a href="#">Cookie Policy</a>
+                <a href="#">Accessibility</a>
+            </div>
+            <div class="footer-column">
+                <h3>FOLLOW US</h3>
+                <a href="#"><i class="fab fa-instagram"></i> Instagram</a>
+                <a href="#"><i class="fab fa-facebook-f"></i> Facebook</a>
+                <a href="#"><i class="fab fa-twitter"></i> X</a>
+                <a href="#"><i class="fab fa-youtube"></i> YouTube</a>
+            </div>
+            <div class="footer-column">
+                <h3>NEWSLETTER</h3>
+                <p>Subscribe to receive updates on new collections and exclusive offers.</p>
+                <div class="newsletter">
+                    <input type="email" placeholder="Your email address">
+                    <button>Subscribe</button>
+                </div>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2023 DIOR. All rights reserved. | This is a demonstration page only.</p>
+        </div>
+    </footer>
+
+    <!-- Scroll to top indicator -->
+    <div class="scroll-indicator" id="scrollIndicator">
+        <i class="fas fa-chevron-up"></i>
+    </div>
+
+    <!-- Back to Main Page Link -->
+    <a href="index.html" class="back-to-main">
+        <i class="fas fa-arrow-left"></i> Back to Main
+    </a>
+
+    <script>
+        // Scroll-based effects
+        let lastScrollTop = 0;
+        const header = document.querySelector('.header');
+        const scrollProgress = document.querySelector('.scroll-progress');
+        
+        window.addEventListener('scroll', function() {
+            const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+            
+            // Scroll progress bar
+            const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (winScroll / height) * 100;
+            scrollProgress.style.width = scrolled + "%";
+            
+            // Header hide/show on scroll
+            if (scrollTop > 100) {
+                header.classList.add('scrolled');
+                
+                if (scrollTop > lastScrollTop && scrollTop > 200) {
+                    // Scrolling down - hide header
+                    header.classList.add('hidden');
+                } else {
+                    // Scrolling up - show header
+                    header.classList.remove('hidden');
+                }
+            } else {
+                header.classList.remove('scrolled');
+                header.classList.remove('hidden');
+            }
+            
+            lastScrollTop = scrollTop;
+            
+            // Scroll to top indicator
+            const scrollIndicator = document.getElementById('scrollIndicator');
+            if (scrollTop > 500) {
+                scrollIndicator.classList.add('visible');
+            } else {
+                scrollIndicator.classList.remove('visible');
+            }
+            
+            // Trigger animations on scroll
+            animateOnScroll();
+        });
+        
+        // Scroll to top functionality
+        document.getElementById('scrollIndicator').addEventListener('click', function() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+        
+        // Filter functionality
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        const productCards = document.querySelectorAll('.best-seller-card');
+        const sortSelect = document.getElementById('sortSelect');
+        
+        filterButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                // Update active button
+                filterButtons.forEach(btn => btn.classList.remove('active'));
+                this.classList.add('active');
+                
+                // Filter products
+                const filterValue = this.getAttribute('data-filter');
+                
+                productCards.forEach(card => {
+                    if (filterValue === 'all' || card.getAttribute('data-category') === filterValue) {
+                        card.style.display = 'block';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        });
+        
+        // Sort functionality
+        sortSelect.addEventListener('change', function() {
+            const sortValue = this.value;
+            const container = document.getElementById('productsGrid');
+            const cards = Array.from(productCards);
+            
+            cards.sort((a, b) => {
+                switch(sortValue) {
+                    case 'price-low':
+                        return parseFloat(a.getAttribute('data-price')) - parseFloat(b.getAttribute('data-price'));
+                    case 'price-high':
+                        return parseFloat(b.getAttribute('data-price')) - parseFloat(a.getAttribute('data-price'));
+                    case 'rating':
+                        return parseFloat(b.getAttribute('data-rating')) - parseFloat(a.getAttribute('data-rating'));
+                    case 'newest':
+                        // For demo, random sort for newest
+                        return Math.random() - 0.5;
+                    default: // popularity
+                        return 0; // Keep original order for popularity
+                }
+            });
+            
+            // Reorder cards in container
+            cards.forEach(card => {
+                container.appendChild(card);
+            });
+        });
+        
+        // Intersection Observer for scroll animations
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.1
+        };
+        
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    
+                    // Animate child elements with delays
+                    if (entry.target.classList.contains('best-sellers-grid')) {
+                        const productCards = entry.target.querySelectorAll('.best-seller-card');
+                        productCards.forEach((card, index) => {
+                            setTimeout(() => {
+                                card.classList.add('visible');
+                            }, index * 100);
+                        });
+                    }
+                    
+                    if (entry.target.classList.contains('footer-content')) {
+                        const columns = entry.target.querySelectorAll('.footer-column');
+                        columns.forEach(column => {
+                            column.classList.add('visible');
+                        });
+                    }
+                    
+                    if (entry.target.classList.contains('stats-grid')) {
+                        const stats = entry.target.querySelectorAll('.stat-item');
+                        stats.forEach((stat, index) => {
+                            setTimeout(() => {
+                                stat.classList.add('visible');
+                            }, index * 150);
+                        });
+                    }
+                    
+                    if (entry.target.classList.contains('collection-grid')) {
+                        const cards = entry.target.querySelectorAll('.collection-card');
+                        cards.forEach((card, index) => {
+                            setTimeout(() => {
+                                card.classList.add('visible');
+                            }, index * 100);
+                        });
+                    }
+                }
+            });
+        }, observerOptions);
+        
+        // Observe elements for animation
+        function animateOnScroll() {
+            const elementsToAnimate = document.querySelectorAll(
+                '.filter-section, .best-seller-card, .stats-banner, .featured-collection, .footer, .footer-column, .stat-item, .collection-card'
+            );
+            
+            elementsToAnimate.forEach(element => {
+                observer.observe(element);
+            });
+        }
+        
+        // Initialize on load
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initial header state
+            if (window.scrollY > 100) {
+                header.classList.add('scrolled');
+            }
+            
+            // Start observing elements
+            animateOnScroll();
+            
+            // Add animation classes to initial elements
+            const initialElements = document.querySelectorAll('.best-seller-card, .footer-column, .stat-item, .collection-card');
+            initialElements.forEach(el => {
+                observer.observe(el);
+            });
+        });
+        
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 100,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>

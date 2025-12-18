@@ -1,0 +1,1713 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DIOR | Admin Dashboard</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f5f5;
+            color: #333;
+            overflow-x: hidden;
+        }
+        
+        /* Admin Header */
+        .admin-header {
+            background-color: #111;
+            color: white;
+            padding: 20px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+        }
+        
+        .admin-logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .admin-logo h1 {
+            font-size: 24px;
+            font-weight: 300;
+            letter-spacing: 2px;
+        }
+        
+        .admin-logo span {
+            background-color: #8a6d3b;
+            color: white;
+            padding: 2px 10px;
+            font-size: 12px;
+            border-radius: 10px;
+            margin-left: 10px;
+        }
+        
+        .admin-user {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            background-color: #8a6d3b;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+        
+        .logout-btn {
+            background-color: transparent;
+            color: white;
+            border: 1px solid #8a6d3b;
+            padding: 8px 20px;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 14px;
+        }
+        
+        .logout-btn:hover {
+            background-color: #8a6d3b;
+        }
+        
+        /* Admin Layout */
+        .admin-container {
+            display: flex;
+            min-height: 100vh;
+            margin-top: 80px;
+        }
+        
+        /* Sidebar */
+        .admin-sidebar {
+            width: 250px;
+            background-color: white;
+            padding: 30px 0;
+            box-shadow: 2px 0 10px rgba(0,0,0,0.05);
+            position: fixed;
+            height: calc(100vh - 80px);
+            overflow-y: auto;
+            z-index: 999;
+        }
+        
+        .sidebar-menu {
+            list-style: none;
+        }
+        
+        .menu-item {
+            margin-bottom: 5px;
+        }
+        
+        .menu-link {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px 30px;
+            color: #333;
+            text-decoration: none;
+            transition: all 0.3s;
+            font-size: 14px;
+            border-left: 3px solid transparent;
+        }
+        
+        .menu-link:hover,
+        .menu-link.active {
+            background-color: #f8f5f2;
+            color: #8a6d3b;
+            border-left-color: #8a6d3b;
+        }
+        
+        .menu-link i {
+            width: 20px;
+            text-align: center;
+        }
+        
+        .menu-divider {
+            height: 1px;
+            background-color: #eee;
+            margin: 20px 30px;
+        }
+        
+        /* Main Content */
+        .admin-main {
+            flex: 1;
+            padding: 30px;
+            margin-left: 250px;
+        }
+        
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        
+        .dashboard-header h2 {
+            font-size: 28px;
+            font-weight: 300;
+            color: #333;
+        }
+        
+        /* Stats Cards */
+        .stats-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+        
+        .stat-card {
+            background-color: white;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            transition: transform 0.3s;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .stat-icon {
+            width: 60px;
+            height: 60px;
+            background-color: #f8f5f2;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: #8a6d3b;
+        }
+        
+        .stat-info h3 {
+            font-size: 32px;
+            font-weight: 300;
+            color: #333;
+            margin-bottom: 5px;
+        }
+        
+        .stat-info p {
+            color: #666;
+            font-size: 14px;
+        }
+        
+        /* Quick Actions */
+        .quick-actions {
+            background-color: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            margin-bottom: 40px;
+        }
+        
+        .actions-title {
+            font-size: 20px;
+            margin-bottom: 25px;
+            font-weight: 400;
+            color: #333;
+        }
+        
+        .actions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+        
+        .action-btn {
+            background-color: #f8f5f2;
+            border: none;
+            padding: 20px;
+            border-radius: 8px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+            cursor: pointer;
+            transition: all 0.3s;
+            color: #333;
+            text-decoration: none;
+        }
+        
+        .action-btn:hover {
+            background-color: #8a6d3b;
+            color: white;
+        }
+        
+        .action-btn:hover i {
+            color: white;
+        }
+        
+        .action-btn i {
+            font-size: 24px;
+            color: #8a6d3b;
+        }
+        
+        /* Product Management Section */
+        .product-management {
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            margin-bottom: 40px;
+            overflow: hidden;
+        }
+        
+        .product-header {
+            padding: 25px 30px;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        
+        .product-header h3 {
+            font-size: 20px;
+            font-weight: 400;
+            color: #333;
+        }
+        
+        .search-box {
+            display: flex;
+            align-items: center;
+            background-color: #f8f5f2;
+            border-radius: 20px;
+            padding: 8px 20px;
+            width: 300px;
+        }
+        
+        .search-box input {
+            border: none;
+            background: transparent;
+            padding: 8px;
+            width: 100%;
+            font-size: 14px;
+        }
+        
+        .search-box input:focus {
+            outline: none;
+        }
+        
+        .add-product-btn {
+            background-color: #8a6d3b;
+            color: white;
+            border: none;
+            padding: 10px 25px;
+            border-radius: 20px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 14px;
+            transition: background-color 0.3s;
+        }
+        
+        .add-product-btn:hover {
+            background-color: #a1885f;
+        }
+        
+        /* Products Table */
+        .products-table-container {
+            overflow-x: auto;
+        }
+        
+        .products-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        .products-table th {
+            background-color: #f8f5f2;
+            padding: 15px;
+            text-align: left;
+            font-weight: 500;
+            color: #333;
+            border-bottom: 1px solid #eee;
+            font-size: 14px;
+        }
+        
+        .products-table td {
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+            font-size: 14px;
+        }
+        
+        .product-image-cell {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .product-thumbnail {
+            width: 50px;
+            height: 50px;
+            object-fit: cover;
+            border-radius: 4px;
+        }
+        
+        .product-status {
+            display: inline-block;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+        
+        .status-active {
+            background-color: #e8f5e9;
+            color: #2e7d32;
+        }
+        
+        .status-draft {
+            background-color: #fff3e0;
+            color: #f57c00;
+        }
+        
+        .status-out {
+            background-color: #ffebee;
+            color: #c62828;
+        }
+        
+        .action-buttons {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .edit-btn, .delete-btn {
+            padding: 6px 12px;
+            border-radius: 4px;
+            border: none;
+            cursor: pointer;
+            font-size: 12px;
+            transition: all 0.3s;
+        }
+        
+        .edit-btn {
+            background-color: #e3f2fd;
+            color: #1565c0;
+        }
+        
+        .edit-btn:hover {
+            background-color: #bbdefb;
+        }
+        
+        .delete-btn {
+            background-color: #ffebee;
+            color: #c62828;
+        }
+        
+        .delete-btn:hover {
+            background-color: #ffcdd2;
+        }
+        
+        /* Modal Styles */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0,0,0,0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s;
+        }
+        
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .modal {
+            background-color: white;
+            border-radius: 8px;
+            width: 90%;
+            max-width: 800px;
+            max-height: 90vh;
+            overflow-y: auto;
+            transform: translateY(20px);
+            transition: transform 0.3s;
+        }
+        
+        .modal-overlay.active .modal {
+            transform: translateY(0);
+        }
+        
+        .modal-header {
+            padding: 25px 30px;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .modal-header h3 {
+            font-size: 20px;
+            font-weight: 400;
+            color: #333;
+        }
+        
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: #666;
+            transition: color 0.3s;
+        }
+        
+        .close-modal:hover {
+            color: #333;
+        }
+        
+        .modal-body {
+            padding: 30px;
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #333;
+            font-size: 14px;
+        }
+        
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 14px;
+            transition: border-color 0.3s;
+        }
+        
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #8a6d3b;
+        }
+        
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        
+        .image-upload {
+            border: 2px dashed #ddd;
+            border-radius: 8px;
+            padding: 40px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .image-upload:hover {
+            border-color: #8a6d3b;
+        }
+        
+        .image-upload i {
+            font-size: 48px;
+            color: #8a6d3b;
+            margin-bottom: 15px;
+        }
+        
+        .image-upload p {
+            color: #666;
+            margin-bottom: 5px;
+        }
+        
+        .image-upload span {
+            color: #8a6d3b;
+            font-size: 12px;
+        }
+        
+        .form-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 15px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+            margin-top: 30px;
+        }
+        
+        .cancel-btn, .save-btn {
+            padding: 12px 30px;
+            border-radius: 4px;
+            border: none;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+        
+        .cancel-btn {
+            background-color: #f5f5f5;
+            color: #333;
+        }
+        
+        .cancel-btn:hover {
+            background-color: #eee;
+        }
+        
+        .save-btn {
+            background-color: #8a6d3b;
+            color: white;
+        }
+        
+        .save-btn:hover {
+            background-color: #a1885f;
+        }
+        
+        /* Page Management */
+        .page-management {
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            padding: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .page-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+        
+        .page-card {
+            border: 1px solid #eee;
+            border-radius: 8px;
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .page-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        
+        .page-preview {
+            height: 200px;
+            overflow: hidden;
+        }
+        
+        .page-preview img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .page-info {
+            padding: 20px;
+        }
+        
+        .page-info h4 {
+            font-size: 18px;
+            margin-bottom: 10px;
+            color: #333;
+        }
+        
+        .page-info p {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+        
+        .page-actions {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .manage-btn {
+            flex: 1;
+            background-color: #8a6d3b;
+            color: white;
+            border: none;
+            padding: 10px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: background-color 0.3s;
+            text-decoration: none;
+            text-align: center;
+        }
+        
+        .manage-btn:hover {
+            background-color: #a1885f;
+        }
+        
+        /* Recent Activity */
+        .recent-activity {
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            padding: 30px;
+        }
+        
+        .activity-list {
+            list-style: none;
+        }
+        
+        .activity-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            padding: 20px 0;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .activity-item:last-child {
+            border-bottom: none;
+        }
+        
+        .activity-icon {
+            width: 40px;
+            height: 40px;
+            background-color: #f8f5f2;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #8a6d3b;
+        }
+        
+        .activity-content h4 {
+            font-size: 14px;
+            margin-bottom: 5px;
+            color: #333;
+        }
+        
+        .activity-content p {
+            color: #666;
+            font-size: 13px;
+            margin-bottom: 5px;
+        }
+        
+        .activity-time {
+            color: #999;
+            font-size: 12px;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 1200px) {
+            .admin-sidebar {
+                width: 220px;
+            }
+            
+            .admin-main {
+                margin-left: 220px;
+            }
+        }
+        
+        @media (max-width: 992px) {
+            .admin-sidebar {
+                width: 70px;
+                overflow: hidden;
+            }
+            
+            .admin-sidebar:hover {
+                width: 220px;
+            }
+            
+            .menu-link span {
+                opacity: 0;
+            }
+            
+            .admin-sidebar:hover .menu-link span {
+                opacity: 1;
+            }
+            
+            .admin-main {
+                margin-left: 70px;
+            }
+            
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .admin-header {
+                padding: 15px 20px;
+            }
+            
+            .admin-main {
+                padding: 20px;
+                margin-left: 0;
+            }
+            
+            .admin-sidebar {
+                display: none;
+            }
+            
+            .dashboard-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .search-box {
+                width: 100%;
+            }
+            
+            .stats-cards {
+                grid-template-columns: 1fr;
+            }
+            
+            .page-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .modal {
+                width: 95%;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .product-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .actions-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .action-buttons {
+                flex-direction: column;
+            }
+            
+            .form-actions {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Admin Header -->
+    <header class="admin-header">
+        <a href="/" class="logo">
+                <img src="hills-logo.png" alt="HillsCars">
+            </a>
+           
+            
+        </div>
+        <div class="admin-user">
+            <div class="user-avatar">AD</div>
+            <div>
+                <div style="font-weight: 500;">Admin User</div>
+                <div style="font-size: 12px; color: #8a6d3b;">Super Administrator</div>
+            </div>
+            <button class="logout-btn">Logout <i class="fas fa-sign-out-alt"></i></button>
+        </div>
+    </header>
+
+    <!-- Admin Container -->
+    <div class="admin-container">
+        <!-- Sidebar -->
+        <aside class="admin-sidebar">
+            <ul class="sidebar-menu">
+                <li class="menu-item">
+                    <a href="#dashboard" class="menu-link active" data-section="dashboard">
+                        <i class="fas fa-home"></i>
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+                
+                <li class="menu-divider"></li>
+                
+                <li class="menu-item">
+                    <a href="#products" class="menu-link" data-section="products">
+                        <i class="fas fa-box"></i>
+                        <span>Products</span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="#pages" class="menu-link" data-section="pages">
+                        <i class="fas fa-file-alt"></i>
+                        <span>Page Management</span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="#inventory" class="menu-link" data-section="inventory">
+                        <i class="fas fa-warehouse"></i>
+                        <span>Inventory</span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="#orders" class="menu-link" data-section="orders">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span>Orders</span>
+                    </a>
+                </li>
+                
+                <li class="menu-divider"></li>
+                
+                <li class="menu-item">
+                    <a href="#analytics" class="menu-link" data-section="analytics">
+                        <i class="fas fa-chart-line"></i>
+                        <span>Analytics</span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="#users" class="menu-link" data-section="users">
+                        <i class="fas fa-users"></i>
+                        <span>Users</span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="#settings" class="menu-link" data-section="settings">
+                        <i class="fas fa-cog"></i>
+                        <span>Settings</span>
+                    </a>
+                </li>
+            </ul>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="admin-main">
+            <!-- Dashboard Section -->
+            <section id="dashboard" class="dashboard-section active">
+                <div class="dashboard-header">
+                    <h2>Admin Dashboard</h2>
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" placeholder="Search products, orders, users...">
+                    </div>
+                </div>
+
+                <!-- Stats Cards -->
+                <div class="stats-cards">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-box"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>156</h3>
+                            <p>Total Products</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-shopping-cart"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>2,843</h3>
+                            <p>Total Orders</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>12,456</h3>
+                            <p>Total Users</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-dollar-sign"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>R245,899</h3>
+                            <p>Revenue (30 days)</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Actions -->
+                <div class="quick-actions">
+                    <h3 class="actions-title">Quick Actions</h3>
+                    <div class="actions-grid">
+                        <button class="action-btn" id="addProductBtn">
+                            <i class="fas fa-plus-circle"></i>
+                            <span>Add New Product</span>
+                        </button>
+                        <button class="action-btn" id="manageMainPage">
+                            <i class="fas fa-home"></i>
+                            <span>Manage Main Page</span>
+                        </button>
+                        <button class="action-btn" id="manageBestSellers">
+                            <i class="fas fa-star"></i>
+                            <span>Manage Best Sellers</span>
+                        </button>
+                        <button class="action-btn" id="manageNewItems">
+                            <i class="fas fa-gift"></i>
+                            <span>Manage New Items</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Product Management -->
+                <div class="product-management">
+                    <div class="product-header">
+                        <h3>Recent Products</h3>
+                        <button class="add-product-btn" id="addProductBtn2">
+                            <i class="fas fa-plus"></i> Add Product
+                        </button>
+                    </div>
+                    <div class="products-table-container">
+                        <table class="products-table">
+                            <thead>
+                                <tr>
+                                    <th>Product</th>
+                                    <th>Category</th>
+                                    <th>Price</th>
+                                    <th>Status</th>
+                                    <th>Page</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="productsTableBody">
+                                <!-- Products will be populated here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Page Management -->
+                <div class="page-management">
+                    <h3 class="actions-title">Website Pages Management</h3>
+                    <div class="page-grid">
+                        <div class="page-card">
+                            <div class="page-preview">
+                                <img src="https://images.unsplash.com/photo-1500835556837-99ac94a94552?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Main Page">
+                            </div>
+                            <div class="page-info">
+                                <h4>Main Home Page</h4>
+                                <p>Manage hero sections, featured products, video content, and overall layout of the main landing page.</p>
+                                <div class="page-actions">
+                                    <a href="index.html" target="_blank" class="manage-btn">View Page</a>
+                                    <button class="manage-btn" data-page="main">Manage Content</button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="page-card">
+                            <div class="page-preview">
+                                <img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Best Sellers">
+                            </div>
+                            <div class="page-info">
+                                <h4>Best Sellers Page</h4>
+                                <p>Manage best-selling products, customer ratings, filters, and featured collections.</p>
+                                <div class="page-actions">
+                                    <a href="best-sellers.html" target="_blank" class="manage-btn">View Page</a>
+                                    <button class="manage-btn" data-page="best-sellers">Manage Content</button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="page-card">
+                            <div class="page-preview">
+                                <img src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="New Items">
+                            </div>
+                            <div class="page-info">
+                                <h4>New Items Page</h4>
+                                <p>Manage new arrivals, seasonal collections, limited edition items, and promotions.</p>
+                                <div class="page-actions">
+                                    <a href="new-items.html" target="_blank" class="manage-btn">View Page</a>
+                                    <button class="manage-btn" data-page="new-items">Manage Content</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Activity -->
+                <div class="recent-activity">
+                    <h3 class="actions-title">Recent Activity</h3>
+                    <ul class="activity-list" id="activityList">
+                        <!-- Activities will be populated here -->
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Products Section (Hidden by default) -->
+            <section id="products" class="dashboard-section" style="display: none;">
+                <div class="dashboard-header">
+                    <h2>Product Management</h2>
+                    <button class="add-product-btn" id="addProductBtn3">
+                        <i class="fas fa-plus"></i> Add New Product
+                    </button>
+                </div>
+                <!-- Products content would go here -->
+            </section>
+
+            <!-- Other sections would follow similar pattern -->
+        </main>
+    </div>
+
+    <!-- Add/Edit Product Modal -->
+    <div class="modal-overlay" id="productModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 id="modalTitle">Add New Product</h3>
+                <button class="close-modal" id="closeModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="productForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="productName">Product Name *</label>
+                            <input type="text" id="productName" name="productName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="productCategory">Category *</label>
+                            <select id="productCategory" name="productCategory" required>
+                                <option value="">Select Category</option>
+                                <option value="makeup">Makeup</option>
+                                <option value="skincare">Skincare</option>
+                                <option value="fragrance">Fragrance</option>
+                                <option value="men">Men's Collection</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="productPrice">Price (R) *</label>
+                            <input type="number" id="productPrice" name="productPrice" step="0.01" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="productStatus">Status *</label>
+                            <select id="productStatus" name="productStatus" required>
+                                <option value="active">Active</option>
+                                <option value="draft">Draft</option>
+                                <option value="out">Out of Stock</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="productDescription">Description</label>
+                        <textarea id="productDescription" name="productDescription" rows="3"></textarea>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="productPage">Display on Page *</label>
+                            <select id="productPage" name="productPage" required multiple>
+                                <option value="main">Main Page</option>
+                                <option value="best-sellers">Best Sellers</option>
+                                <option value="new-items">New Items</option>
+                            </select>
+                            <small style="color: #666; font-size: 12px;">Hold Ctrl/Cmd to select multiple pages</small>
+                        </div>
+                        <div class="form-group">
+                            <label for="productTags">Tags</label>
+                            <input type="text" id="productTags" name="productTags" placeholder="e.g., lipstick, luxury, limited edition">
+                            <small style="color: #666; font-size: 12px;">Separate tags with commas</small>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Product Image *</label>
+                        <div class="image-upload" id="imageUpload">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                            <p>Click to upload product image</p>
+                            <span>Recommended size: 800x800px, Max size: 5MB</span>
+                            <input type="file" id="productImage" accept="image/*" style="display: none;">
+                        </div>
+                        <div id="imagePreview" style="margin-top: 15px; display: none;">
+                            <img id="previewImage" src="" alt="Preview" style="max-width: 200px; border-radius: 4px;">
+                        </div>
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button type="button" class="cancel-btn" id="cancelForm">Cancel</button>
+                        <button type="submit" class="save-btn">Save Product</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Page Management Modal -->
+    <div class="modal-overlay" id="pageModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 id="pageModalTitle">Manage Page Content</h3>
+                <button class="close-modal" id="closePageModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="pageForm">
+                    <div class="form-group">
+                        <label for="pageSelect">Select Page *</label>
+                        <select id="pageSelect" name="pageSelect" required>
+                            <option value="">Select a page</option>
+                            <option value="main">Main Home Page</option>
+                            <option value="best-sellers">Best Sellers Page</option>
+                            <option value="new-items">New Items Page</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="sectionSelect">Section *</label>
+                        <select id="sectionSelect" name="sectionSelect" required>
+                            <option value="">Select a section</option>
+                            <option value="hero">Hero Section</option>
+                            <option value="products">Products Grid</option>
+                            <option value="video">Video Section</option>
+                            <option value="features">Features Section</option>
+                            <option value="lifestyle">Lifestyle Section</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="contentType">Content Type *</label>
+                        <select id="contentType" name="contentType" required>
+                            <option value="">Select type</option>
+                            <option value="text">Text Content</option>
+                            <option value="image">Image</option>
+                            <option value="video">Video</option>
+                            <option value="product">Product Display</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="pageContent">Content</label>
+                        <textarea id="pageContent" name="pageContent" rows="6" placeholder="Enter content or paste HTML..."></textarea>
+                    </div>
+                    
+                    <div class="form-group" id="imageUploadSection" style="display: none;">
+                        <label>Upload Image/Video</label>
+                        <div class="image-upload" id="pageImageUpload">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                            <p>Click to upload media file</p>
+                            <span>Images: JPG, PNG, GIF | Videos: MP4, WebM</span>
+                            <input type="file" id="pageMedia" accept="image/*,video/*" style="display: none;">
+                        </div>
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button type="button" class="cancel-btn" id="cancelPageForm">Cancel</button>
+                        <button type="submit" class="save-btn">Update Content</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Sample product data
+        const sampleProducts = [
+            {
+                id: 1,
+                name: "Rouge Dior Lipstick",
+                category: "Makeup",
+                price: "R249.99",
+                status: "active",
+                pages: ["main", "best-sellers"],
+                image: "https://images.unsplash.com/photo-1596462502278-27bfdc403348?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80"
+            },
+            {
+                id: 2,
+                name: "J'adore Eau de Parfum",
+                category: "Fragrance",
+                price: "R229.99",
+                status: "active",
+                pages: ["main", "best-sellers", "new-items"],
+                image: "https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80"
+            },
+            {
+                id: 3,
+                name: "Forever Foundation",
+                category: "Makeup",
+                price: "R264.99",
+                status: "active",
+                pages: ["main", "best-sellers"],
+                image: "https://images.unsplash.com/photo-1556228578-9c360e1d8d34?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80"
+            },
+            {
+                id: 4,
+                name: "Sauvage Eau de Toilette",
+                category: "Fragrance",
+                price: "R235.99",
+                status: "out",
+                pages: ["best-sellers"],
+                image: "https://images.unsplash.com/photo-1523293182086-7651a899d37f?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80"
+            },
+            {
+                id: 5,
+                name: "Diorskin Luminizer",
+                category: "Makeup",
+                price: "R279.99",
+                status: "active",
+                pages: ["new-items"],
+                image: "https://images.unsplash.com/photo-1586495777744-4413f21062fa?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80"
+            },
+            {
+                id: 6,
+                name: "Prestige Night Serum",
+                category: "Skincare",
+                price: "R349.99",
+                status: "draft",
+                pages: ["new-items"],
+                image: "https://images.unsplash.com/photo-1556228579-3c6c1f99a4b9?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80"
+            }
+        ];
+
+        // Sample activity data
+        const sampleActivities = [
+            {
+                icon: "fas fa-plus-circle",
+                title: "New Product Added",
+                description: "Diorskin Luminizer Highlighter was added to New Items",
+                time: "2 minutes ago"
+            },
+            {
+                icon: "fas fa-edit",
+                title: "Product Updated",
+                description: "Rouge Dior Lipstick price was updated",
+                time: "1 hour ago"
+            },
+            {
+                icon: "fas fa-shopping-cart",
+                title: "New Order",
+                description: "Order #2843 was placed by John Doe",
+                time: "3 hours ago"
+            },
+            {
+                icon: "fas fa-user-plus",
+                title: "New User Registered",
+                description: "Sarah Johnson registered on the website",
+                time: "5 hours ago"
+            },
+            {
+                icon: "fas fa-cog",
+                title: "Settings Updated",
+                description: "Website maintenance mode was enabled",
+                time: "1 day ago"
+            }
+        ];
+
+        // DOM Elements
+        const productModal = document.getElementById('productModal');
+        const pageModal = document.getElementById('pageModal');
+        const productsTableBody = document.getElementById('productsTableBody');
+        const activityList = document.getElementById('activityList');
+        const menuLinks = document.querySelectorAll('.menu-link');
+        const dashboardSections = document.querySelectorAll('.dashboard-section');
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            loadProducts();
+            loadActivities();
+            setupEventListeners();
+        });
+
+        // Load products into table
+        function loadProducts() {
+            productsTableBody.innerHTML = '';
+            sampleProducts.forEach(product => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>
+                        <div class="product-image-cell">
+                            <img src="${product.image}" alt="${product.name}" class="product-thumbnail">
+                            <div>
+                                <strong>${product.name}</strong><br>
+                                <small style="color: #666;">ID: ${product.id}</small>
+                            </div>
+                        </div>
+                    </td>
+                    <td>${product.category}</td>
+                    <td>${product.price}</td>
+                    <td>
+                        <span class="product-status status-${product.status}">
+                            ${product.status.charAt(0).toUpperCase() + product.status.slice(1)}
+                        </span>
+                    </td>
+                    <td>
+                        ${product.pages.map(page => 
+                            `<span style="background: #f0f0f0; padding: 3px 8px; border-radius: 10px; font-size: 12px; margin-right: 5px;">${page}</span>`
+                        ).join('')}
+                    </td>
+                    <td>
+                        <div class="action-buttons">
+                            <button class="edit-btn" onclick="editProduct(${product.id})">
+                                <i class="fas fa-edit"></i> Edit
+                            </button>
+                            <button class="delete-btn" onclick="deleteProduct(${product.id})">
+                                <i class="fas fa-trash"></i> Delete
+                            </button>
+                        </div>
+                    </td>
+                `;
+                productsTableBody.appendChild(row);
+            });
+        }
+
+        // Load activities
+        function loadActivities() {
+            activityList.innerHTML = '';
+            sampleActivities.forEach(activity => {
+                const item = document.createElement('li');
+                item.className = 'activity-item';
+                item.innerHTML = `
+                    <div class="activity-icon">
+                        <i class="${activity.icon}"></i>
+                    </div>
+                    <div class="activity-content">
+                        <h4>${activity.title}</h4>
+                        <p>${activity.description}</p>
+                        <div class="activity-time">${activity.time}</div>
+                    </div>
+                `;
+                activityList.appendChild(item);
+            });
+        }
+
+        // Setup event listeners
+        function setupEventListeners() {
+            // Menu navigation
+            menuLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const sectionId = this.getAttribute('data-section');
+                    
+                    // Update active menu item
+                    menuLinks.forEach(l => l.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    // Show selected section
+                    dashboardSections.forEach(section => {
+                        section.style.display = 'none';
+                    });
+                    document.getElementById(sectionId).style.display = 'block';
+                });
+            });
+
+            // Open product modal
+            document.querySelectorAll('#addProductBtn, #addProductBtn2, #addProductBtn3').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    document.getElementById('modalTitle').textContent = 'Add New Product';
+                    document.getElementById('productForm').reset();
+                    document.getElementById('imagePreview').style.display = 'none';
+                    productModal.classList.add('active');
+                });
+            });
+
+            // Open page management modal
+            document.querySelectorAll('.manage-btn[data-page]').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const page = this.getAttribute('data-page');
+                    document.getElementById('pageSelect').value = page;
+                    pageModal.classList.add('active');
+                });
+            });
+
+            // Quick action buttons
+            document.getElementById('manageMainPage').addEventListener('click', () => {
+                document.getElementById('pageSelect').value = 'main';
+                pageModal.classList.add('active');
+            });
+
+            document.getElementById('manageBestSellers').addEventListener('click', () => {
+                document.getElementById('pageSelect').value = 'best-sellers';
+                pageModal.classList.add('active');
+            });
+
+            document.getElementById('manageNewItems').addEventListener('click', () => {
+                document.getElementById('pageSelect').value = 'new-items';
+                pageModal.classList.add('active');
+            });
+
+            // Close modals
+            document.getElementById('closeModal').addEventListener('click', () => {
+                productModal.classList.remove('active');
+            });
+
+            document.getElementById('closePageModal').addEventListener('click', () => {
+                pageModal.classList.remove('active');
+            });
+
+            document.getElementById('cancelForm').addEventListener('click', () => {
+                productModal.classList.remove('active');
+            });
+
+            document.getElementById('cancelPageForm').addEventListener('click', () => {
+                pageModal.classList.remove('active');
+            });
+
+            // Close modal on overlay click
+            [productModal, pageModal].forEach(modal => {
+                modal.addEventListener('click', function(e) {
+                    if (e.target === this) {
+                        this.classList.remove('active');
+                    }
+                });
+            });
+
+            // Image upload
+            document.getElementById('imageUpload').addEventListener('click', () => {
+                document.getElementById('productImage').click();
+            });
+
+            document.getElementById('productImage').addEventListener('change', function(e) {
+                if (this.files && this.files[0]) {
+                    const reader = new FileReader();
+                    reader.onload = function(e) {
+                        document.getElementById('previewImage').src = e.target.result;
+                        document.getElementById('imagePreview').style.display = 'block';
+                    };
+                    reader.readAsDataURL(this.files[0]);
+                }
+            });
+
+            // Page image upload
+            document.getElementById('pageImageUpload').addEventListener('click', () => {
+                document.getElementById('pageMedia').click();
+            });
+
+            // Show/hide image upload based on content type
+            document.getElementById('contentType').addEventListener('change', function() {
+                const imageSection = document.getElementById('imageUploadSection');
+                if (this.value === 'image' || this.value === 'video') {
+                    imageSection.style.display = 'block';
+                } else {
+                    imageSection.style.display = 'none';
+                }
+            });
+
+            // Product form submission
+            document.getElementById('productForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                saveProduct();
+            });
+
+            // Page form submission
+            document.getElementById('pageForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                savePageContent();
+            });
+
+            // Logout button
+            document.querySelector('.logout-btn').addEventListener('click', function() {
+                if (confirm('Are you sure you want to logout?')) {
+                    // In a real app, this would redirect to logout endpoint
+                    alert('Logged out successfully!');
+                    window.location.href = 'index.html'; // Redirect to main site
+                }
+            });
+        }
+
+        // Save product function
+        function saveProduct() {
+            const form = document.getElementById('productForm');
+            const formData = new FormData(form);
+            
+            // Get selected pages
+            const pageSelect = document.getElementById('productPage');
+            const selectedPages = Array.from(pageSelect.selectedOptions).map(option => option.value);
+            
+            // Create product object
+            const newProduct = {
+                id: sampleProducts.length + 1,
+                name: formData.get('productName'),
+                category: formData.get('productCategory'),
+                price: 'R' + parseFloat(formData.get('productPrice')).toFixed(2),
+                status: formData.get('productStatus'),
+                pages: selectedPages,
+                image: document.getElementById('previewImage').src || 'https://via.placeholder.com/100'
+            };
+            
+            // Add to sample products
+            sampleProducts.push(newProduct);
+            
+            // Add activity
+            sampleActivities.unshift({
+                icon: "fas fa-plus-circle",
+                title: "New Product Added",
+                description: `${newProduct.name} was added to ${selectedPages.join(', ')}`,
+                time: "Just now"
+            });
+            
+            // Update UI
+            loadProducts();
+            loadActivities();
+            
+            // Close modal and show success message
+            productModal.classList.remove('active');
+            alert('Product saved successfully!');
+            
+            // Reset form
+            form.reset();
+            document.getElementById('imagePreview').style.display = 'none';
+        }
+
+        // Edit product function
+        function editProduct(productId) {
+            const product = sampleProducts.find(p => p.id === productId);
+            if (!product) return;
+            
+            document.getElementById('modalTitle').textContent = 'Edit Product';
+            document.getElementById('productName').value = product.name;
+            document.getElementById('productCategory').value = product.category.toLowerCase();
+            document.getElementById('productPrice').value = parseFloat(product.price.replace('R', ''));
+            document.getElementById('productStatus').value = product.status;
+            
+            // Set selected pages
+            const pageSelect = document.getElementById('productPage');
+            Array.from(pageSelect.options).forEach(option => {
+                option.selected = product.pages.includes(option.value);
+            });
+            
+            // Set image preview
+            document.getElementById('previewImage').src = product.image;
+            document.getElementById('imagePreview').style.display = 'block';
+            
+            productModal.classList.add('active');
+        }
+
+        // Delete product function
+        function deleteProduct(productId) {
+            if (confirm('Are you sure you want to delete this product? This action cannot be undone.')) {
+                const index = sampleProducts.findIndex(p => p.id === productId);
+                if (index !== -1) {
+                    const productName = sampleProducts[index].name;
+                    sampleProducts.splice(index, 1);
+                    
+                    // Add activity
+                    sampleActivities.unshift({
+                        icon: "fas fa-trash",
+                        title: "Product Deleted",
+                        description: `${productName} was removed from the store`,
+                        time: "Just now"
+                    });
+                    
+                    // Update UI
+                    loadProducts();
+                    loadActivities();
+                    alert('Product deleted successfully!');
+                }
+            }
+        }
+
+        // Save page content function
+        function savePageContent() {
+            const page = document.getElementById('pageSelect').value;
+            const section = document.getElementById('sectionSelect').value;
+            const contentType = document.getElementById('contentType').value;
+            const content = document.getElementById('pageContent').value;
+            
+            // In a real application, this would make an API call
+            console.log('Saving page content:', { page, section, contentType, content });
+            
+            // Add activity
+            sampleActivities.unshift({
+                icon: "fas fa-edit",
+                title: "Page Content Updated",
+                description: `${section} section updated on ${page} page`,
+                time: "Just now"
+            });
+            
+            // Update UI
+            loadActivities();
+            
+            // Close modal and show success message
+            pageModal.classList.remove('active');
+            alert('Page content saved successfully!');
+            
+            // Reset form
+            document.getElementById('pageForm').reset();
+            document.getElementById('imageUploadSection').style.display = 'none';
+        }
+
+        // Search functionality
+        document.querySelector('.search-box input').addEventListener('input', function(e) {
+            const searchTerm = e.target.value.toLowerCase();
+            
+            if (searchTerm.trim() === '') {
+                loadProducts();
+                return;
+            }
+            
+            const filteredProducts = sampleProducts.filter(product => 
+                product.name.toLowerCase().includes(searchTerm) ||
+                product.category.toLowerCase().includes(searchTerm) ||
+                product.price.toLowerCase().includes(searchTerm)
+            );
+            
+            // Update table with filtered products
+            productsTableBody.innerHTML = '';
+            filteredProducts.forEach(product => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>
+                        <div class="product-image-cell">
+                            <img src="${product.image}" alt="${product.name}" class="product-thumbnail">
+                            <div>
+                                <strong>${product.name}</strong><br>
+                                <small style="color: #666;">ID: ${product.id}</small>
+                            </div>
+                        </div>
+                    </td>
+                    <td>${product.category}</td>
+                    <td>${product.price}</td>
+                    <td>
+                        <span class="product-status status-${product.status}">
+                            ${product.status.charAt(0).toUpperCase() + product.status.slice(1)}
+                        </span>
+                    </td>
+                    <td>
+                        ${product.pages.map(page => 
+                            `<span style="background: #f0f0f0; padding: 3px 8px; border-radius: 10px; font-size: 12px; margin-right: 5px;">${page}</span>`
+                        ).join('')}
+                    </td>
+                    <td>
+                        <div class="action-buttons">
+                            <button class="edit-btn" onclick="editProduct(${product.id})">
+                                <i class="fas fa-edit"></i> Edit
+                            </button>
+                            <button class="delete-btn" onclick="deleteProduct(${product.id})">
+                                <i class="fas fa-trash"></i> Delete
+                            </button>
+                        </div>
+                    </td>
+                `;
+                productsTableBody.appendChild(row);
+            });
+        });
+    </script>
+</body>
+</html>

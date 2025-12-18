@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DIOR | Luxury Fragrances Collection</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f8f5f2;
+            color: #333;
+            overflow-x: hidden;
+        }
+        
+        /* Header */
+        .header {
+            background-color: white;
+            padding: 15px 30px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+        }
+        
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .logo {
+            font-size: 24px;
+            font-weight: 300;
+            letter-spacing: 3px;
+            color: #000;
+            text-decoration: none;
+        }
+        
+        .nav-icons {
+            display: flex;
+            gap: 20px;
+        }
+        
+        .nav-icons a {
+            color: #333;
+            text-decoration: none;
+            font-size: 16px;
+        }
+        
+        .main-nav {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            padding-top: 15px;
+        }
+        
+        .main-nav a {
+            color: #333;
+            text-decoration: none;
+            font-size: 14px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            position: relative;
+        }
+        
+        .main-nav a.active {
+            color: #8a6d3b;
+        }
+        
+        .main-nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background-color: #8a6d3b;
+            transition: width 0.3s ease;
+        }
+        
+        .main-nav a:hover::after {
+            width: 100%;
+        }
+        
+        /* Page Header */
+        .page-header {
+            margin-top: 100px;
+            text-align: center;
+            padding: 60px 30px 40px;
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), 
+                        url('https://images.unsplash.com/photo-1544441893-675973e31985?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+        }
+        
+        .page-header h1 {
+            font-size: 48px;
+            font-weight: 300;
+            margin-bottom: 20px;
+            letter-spacing: 3px;
+        }
+        
+        .page-header p {
+            font-size: 18px;
+            max-width: 700px;
+            margin: 0 auto 30px;
+            line-height: 1.6;
+        }
+        
+        /* Fragrance Categories */
+        .categories {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin: 40px auto;
+            padding: 0 30px;
+            max-width: 1200px;
+        }
+        
+        .category-btn {
+            background-color: white;
+            color: #333;
+            padding: 10px 25px;
+            border: 1px solid #ddd;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .category-btn.active, .category-btn:hover {
+            background-color: #8a6d3b;
+            color: white;
+            border-color: #8a6d3b;
+        }
+        
+        /* Fragrance Grid */
+        .fragrance-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+            max-width: 1400px;
+            margin: 0 auto 80px;
+            padding: 0 30px;
+        }
+        
+        .fragrance-card {
+            background-color: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+        }
+        
+        .fragrance-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+        
+        .fragrance-img {
+            height: 300px;
+            width: 100%;
+            background-color: #f8f8f8;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+        
+        .fragrance-img img {
+            max-width: 80%;
+            max-height: 80%;
+            object-fit: contain;
+            transition: transform 0.5s;
+        }
+        
+        .fragrance-card:hover .fragrance-img img {
+            transform: scale(1.05);
+        }
+        
+        .fragrance-info {
+            padding: 25px;
+        }
+        
+        .fragrance-name {
+            font-size: 18px;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #333;
+        }
+        
+        .fragrance-type {
+            font-size: 12px;
+            color: #8a6d3b;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+            display: inline-block;
+            padding: 3px 10px;
+            background-color: rgba(138, 109, 59, 0.1);
+            border-radius: 12px;
+        }
+        
+        .fragrance-desc {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 20px;
+            line-height: 1.5;
+            height: 60px;
+            overflow: hidden;
+        }
+        
+        .fragrance-price {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .price {
+            color: #8a6d3b;
+            font-size: 18px;
+            font-weight: 500;
+        }
+        
+        .view-details {
+            background-color: #333;
+            color: white;
+            padding: 8px 15px;
+            text-decoration: none;
+            font-size: 12px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            transition: background-color 0.3s;
+            border-radius: 4px;
+        }
+        
+        .view-details:hover {
+            background-color: #8a6d3b;
+        }
+        
+        /* Product Modal */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            z-index: 2000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 30px;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s, visibility 0.3s;
+        }
+        
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .product-modal {
+            background-color: white;
+            border-radius: 12px;
+            max-width: 1000px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            transform: scale(0.9);
+            opacity: 0;
+            transition: transform 0.3s, opacity 0.3s;
+        }
+        
+        .modal-overlay.active .product-modal {
+            transform: scale(1);
+            opacity: 1;
+        }
+        
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 30px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .modal-header h2 {
+            font-size: 24px;
+            font-weight: 400;
+            color: #333;
+        }
+        
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: #666;
+            transition: color 0.3s;
+        }
+        
+        .close-modal:hover {
+            color: #8a6d3b;
+        }
+        
+        .modal-content {
+            display: flex;
+            flex-wrap: wrap;
+            padding: 0;
+        }
+        
+        .modal-image {
+            flex: 1;
+            min-width: 300px;
+            padding: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #f9f9f9;
+        }
+        
+        .modal-image img {
+            max-width: 80%;
+            max-height: 400px;
+            object-fit: contain;
+        }
+        
+        .modal-details {
+            flex: 1;
+            min-width: 300px;
+            padding: 30px;
+        }
+        
+        .modal-type {
+            font-size: 14px;
+            color: #8a6d3b;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+        }
+        
+        .modal-name {
+            font-size: 28px;
+            margin-bottom: 15px;
+            font-weight: 300;
+            color: #333;
+        }
+        
+        .modal-price {
+            font-size: 24px;
+            color: #8a6d3b;
+            margin-bottom: 25px;
+            font-weight: 500;
+        }
+        
+        .modal-description {
+            font-size: 16px;
+            line-height: 1.6;
+            color: #555;
+            margin-bottom: 25px;
+        }
+        
+        .modal-specs {
+            margin-bottom: 30px;
+        }
+        
+        .spec-item {
+            display: flex;
+            margin-bottom: 10px;
+        }
+        
+        .spec-title {
+            font-weight: 500;
+            color: #333;
+            min-width: 120px;
+        }
+        
+        .spec-value {
+            color: #666;
+        }
+        
+        .modal-actions {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .add-to-cart {
+            background-color: #8a6d3b;
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 4px;
+            font-size: 14px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            flex: 2;
+        }
+        
+        .add-to-cart:hover {
+            background-color: #a1885f;
+        }
+        
+        .wishlist {
+            background-color: #f0f0f0;
+            color: #333;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 4px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            flex: 1;
+        }
+        
+        .wishlist:hover {
+            background-color: #e0e0e0;
+        }
+        
+        /* Footer */
+        .footer {
+            background-color: #111;
+            color: #aaa;
+            padding: 60px 30px 30px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto 40px;
+        }
+        
+        .footer-column h3 {
+            color: white;
+            font-size: 16px;
+            margin-bottom: 20px;
+            font-weight: 500;
+            letter-spacing: 1px;
+        }
+        
+        .footer-column a {
+            display: block;
+            color: #aaa;
+            text-decoration: none;
+            margin-bottom: 10px;
+            font-size: 14px;
+            transition: color 0.3s;
+        }
+        
+        .footer-column a:hover {
+            color: white;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid #333;
+            font-size: 12px;
+            color: #777;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .main-nav {
+                display: none;
+            }
+            
+            .page-header {
+                margin-top: 80px;
+                padding: 40px 20px 30px;
+            }
+            
+            .page-header h1 {
+                font-size: 36px;
+            }
+            
+            .fragrance-grid {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+                padding: 0 20px;
+            }
+            
+            .modal-content {
+                flex-direction: column;
+            }
+            
+            .modal-image, .modal-details {
+                min-width: 100%;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .fragrance-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .modal-actions {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="top-nav">
+            <a href="index.html" class="logo">
+                <img src="hills-logo.png" alt="HillsCars">
+            </a>
+            <div class="nav-icons">
+                <a href="#"><i class="fas fa-search"></i></a>
+                <a href="#"><i class="far fa-user"></i></a>
+                <a href="#"><i class="far fa-heart"></i></a>
+                <a href="#"><i class="fas fa-shopping-bag"></i></a>
+            </div>
+        </div>
+        <nav class="main-nav">
+            <a href="index.html">Home</a>
+            <a href="#" class="active">Fragrance</a>
+            <a href="best-seller.html">Best Sellers</a>
+            <a href="new-items.html">New</a>
+            <a href="Gifts.html">Gifts</a>
+        </nav>
+    </header>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <h1>DIOR FRAGRANCES</h1>
+        <p>Discover our collection of iconic perfumes, each telling a unique story of elegance, passion, and French savoir-faire. From floral bouquets to woody scents, find your signature fragrance.</p>
+    </section>
+
+    <!-- Fragrance Categories -->
+    <div class="categories">
+        <button class="category-btn active" data-category="all">All Fragrances</button>
+        <button class="category-btn" data-category="women">For Women</button>
+        <button class="category-btn" data-category="men">For Men</button>
+        <button class="category-btn" data-category="unisex">Unisex</button>
+        <button class="category-btn" data-category="intense">Intense Editions</button>
+    </div>
+
+    <!-- Fragrance Grid -->
+    <div class="fragrance-grid" id="fragranceGrid">
+        <!-- Fragrance cards will be dynamically generated by JavaScript -->
+    </div>
+
+    <!-- Product Modal -->
+    <div class="modal-overlay" id="productModal">
+        <div class="product-modal">
+            <div class="modal-header">
+                <h2 id="modalTitle">Product Details</h2>
+                <button class="close-modal" id="closeModal">&times;</button>
+            </div>
+            <div class="modal-content">
+                <div class="modal-image">
+                    <img id="modalImage" src="" alt="Fragrance Image">
+                </div>
+                <div class="modal-details">
+                    <div class="modal-type" id="modalType">Eau de Parfum</div>
+                    <h1 class="modal-name" id="modalName">Fragrance Name</h1>
+                    <div class="modal-price" id="modalPrice">R199.99</div>
+                    <p class="modal-description" id="modalDescription">Description of the fragrance will appear here.</p>
+                    
+                    <div class="modal-specs">
+                        <div class="spec-item">
+                            <span class="spec-title">Size:</span>
+                            <span class="spec-value" id="modalSize">50ml</span>
+                        </div>
+                        <div class="spec-item">
+                            <span class="spec-title">Concentration:</span>
+                            <span class="spec-value" id="modalConcentration">Eau de Parfum</span>
+                        </div>
+                        <div class="spec-item">
+                            <span class="spec-title">Scent Family:</span>
+                            <span class="spec-value" id="modalFamily">Floral</span>
+                        </div>
+                        <div class="spec-item">
+                            <span class="spec-title">Top Notes:</span>
+                            <span class="spec-value" id="modalTopNotes">Bergamot, Mandarin</span>
+                        </div>
+                        <div class="spec-item">
+                            <span class="spec-title">Base Notes:</span>
+                            <span class="spec-value" id="modalBaseNotes">Patchouli, Vanilla</span>
+                        </div>
+                        <div class="spec-item">
+                            <span class="spec-title">Longevity:</span>
+                            <span class="spec-value" id="modalLongevity">8-10 hours</span>
+                        </div>
+                    </div>
+                    
+                    <div class="modal-actions">
+                        <button class="add-to-cart" id="addToCart">
+                            <i class="fas fa-shopping-bag"></i> Add to Bag
+                        </button>
+                        <button class="wishlist" id="addToWishlist">
+                            <i class="far fa-heart"></i> Wishlist
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-column">
+                <h3>DIOR SERVICES</h3>
+                <a href="#">Delivery & Returns</a>
+                <a href="#">Payment Methods</a>
+                <a href="#">Track Your Order</a>
+                <a href="#">Store Locator</a>
+                <a href="#">Contact Us</a>
+            </div>
+            <div class="footer-column">
+                <h3>LEGAL</h3>
+                <a href="#">Terms & Conditions</a>
+                <a href="#">Privacy Policy</a>
+                <a href="#">Cookie Policy</a>
+                <a href="#">Accessibility</a>
+            </div>
+            <div class="footer-column">
+                <h3>FOLLOW US</h3>
+                <a href="#"><i class="fab fa-instagram"></i> Instagram</a>
+                <a href="#"><i class="fab fa-facebook-f"></i> Facebook</a>
+                <a href="#"><i class="fab fa-twitter"></i> X</a>
+                <a href="#"><i class="fab fa-youtube"></i> YouTube</a>
+            </div>
+            <div class="footer-column">
+                <h3>NEWSLETTER</h3>
+                <p>Subscribe to receive updates on new collections and exclusive offers.</p>
+                <div class="newsletter">
+                    <input type="email" placeholder="Your email address">
+                    <button>Subscribe</button>
+                </div>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2023 DIOR. All rights reserved. | This is a demonstration page only.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Fragrance Data
+        const fragrances = [
+            {
+                id: 1,
+                name: "J'adore Eau de Parfum",
+                type: "women",
+                category: "Eau de Parfum",
+                description: "A radiant floral bouquet celebrating the beauty of women. The iconic J'adore fragrance captures the essence of femininity with notes of ylang-ylang, Damascus rose, and jasmine.",
+                price: "R229.99",
+                image: "https://images.unsplash.com/photo-1590736969956-6d9c2a8d6971?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
+                size: "50ml / 100ml",
+                concentration: "Eau de Parfum",
+                family: "Floral",
+                topNotes: "Bergamot, Pear, Magnolia",
+                middleNotes: "Jasmine, Rose, Ylang-Ylang",
+                baseNotes: "Vanilla, Musk",
+                longevity: "8-10 hours",
+                intensity: "Medium"
+            },
+            {
+                id: 2,
+                name: "Sauvage Eau de Toilette",
+                type: "men",
+                category: "Eau de Toilette",
+                description: "A fresh, spicy fragrance embodying masculine freedom. Sauvage captures the spirit of open spaces with a burst of freshness from Calabrian bergamot.",
+                price: "R239.99",
+                image: "https://images.unsplash.com/photo-1541643600914-78b084683601?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
+                size: "60ml / 100ml",
+                concentration: "Eau de Toilette",
+                family: "Fresh Spicy",
+                topNotes: "Calabrian Bergamot",
+                middleNotes: "Jasmine, Sichuan Pepper",
+                baseNotes: "Ambroxan, Cedar",
+                longevity: "6-8 hours",
+                intensity: "Strong"
+            },
+            {
+                id: 3,
+                name: "Miss Dior Eau de Parfum",
+                type: "women",
+                category: "Eau de Parfum",
+                description: "A romantic, charming scent for the free spirit. Miss Dior is a floral fragrance that combines peony, rose, and patchouli for a modern, elegant bouquet.",
+                price: "R219.99",
+                image: "https://images.unsplash.com/photo-1556228578-9c360e1d8d34?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
+                size: "50ml",
+                concentration: "Eau de Parfum",
+                family: "Floral Chypre",
+                topNotes: "Calabrian Bergamot",
+                middleNotes: "Grasse Rose, Peony",
+                baseNotes: "Patchouli, White Musk",
+                longevity: "7-9 hours",
+                intensity: "Medium"
+            },
+            {
+                id: 4,
+                name: "Dior Homme Intense",
+                type: "men",
+                category: "Intense Edition",
+                description: "An intense, woody fragrance with iris and leather notes. Dior Homme Intense is a sophisticated scent for the modern gentleman.",
+                price: "R269.99",
+                image: "https://images.unsplash.com/photo-1523293182086-7651a899d37f?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
+                size: "100ml",
+                concentration: "Eau de Parfum",
+                family: "Woody Iris",
+                topNotes: "Lavender",
+                middleNotes: "Iris, Cocoa",
+                baseNotes: "Leather, Virginia Cedar",
+                longevity: "10-12 hours",
+                intensity: "Very Strong"
+            },
+            {
+                id: 5,
+                name: "Joy by Dior",
+                type: "women",
+                category: "Eau de Parfum",
+                description: "A vibrant, luminous expression of happiness. Joy by Dior is a floral fragrance that celebrates life's beautiful moments.",
+                price: "R249.99",
+                image: "https://images.unsplash.com/photo-1544441893-675973e31985?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
+                size: "50ml / 90ml",
+                concentration: "Eau de Parfum",
+                family: "Floral Woody",
+                topNotes: "Bergamot, Mandarin",
+                middleNotes: "Jasmine, Rose",
+                baseNotes: "Sandalwood, Cedar",
+                longevity: "8-10 hours",
+                intensity: "Medium"
+            },
+            {
+                id: 6,
+                name: "Eau Sauvage Parfum",
+                type: "men",
+                category: "Parfum",
+                description: "The ultimate expression of the Sauvage line. Eau Sauvage Parfum is a richer, more intense version of the classic fragrance.",
+                price: "R299.99",
+                image: "https://images.unsplash.com/photo-1544161515-4ab6ce6db874?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
+                size: "60ml",
+                concentration: "Parfum",
+                family: "Citrus Aromatic",
+                topNotes: "Lemon, Bergamot",
+                middleNotes: "Myrrh, Elemi",
+                baseNotes: "Vetiver, Cedar",
+                longevity: "12+ hours",
+                intensity: "Very Strong"
+            },
+            {
+                id: 7,
+                name: "Poison Girl Eau de Parfum",
+                type: "women",
+                category: "Intense Edition",
+                description: "A mysterious, hypnotic scent that captivates. Poison Girl is a bold, oriental fragrance with tonka bean and bitter orange.",
+                price: "R259.99",
+                image: "https://images.unsplash.com/photo-1511499767150-a48a237f0083?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
+                size: "50ml",
+                concentration: "Eau de Parfum",
+                family: "Oriental",
+                topNotes: "Bitter Orange, Lemon",
+                middleNotes: "Rose, Almond",
+                baseNotes: "Tonka Bean, Vanilla",
+                longevity: "10-12 hours",
+                intensity: "Strong"
+            },
+            {
+                id: 8,
+                name: "Dior Homme Cologne",
+                type: "unisex",
+                category: "Cologne",
+                description: "A fresh, transparent fragrance with bergamot and musk. Dior Homme Cologne is a versatile scent suitable for any occasion.",
+                price: "R199.99",
+                image: "https://images.unsplash.com/photo-1528747047-0757b6741d7a?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
+                size: "125ml",
+                concentration: "Cologne",
+                family: "Citrus Musk",
+                topNotes: "Sicilian Bergamot",
+                middleNotes: "White Musk",
+                baseNotes: "Cedar, White Musk",
+                longevity: "4-6 hours",
+                intensity: "Light"
+            }
+        ];
+
+        // DOM Elements
+        const fragranceGrid = document.getElementById('fragranceGrid');
+        const categoryButtons = document.querySelectorAll('.category-btn');
+        const productModal = document.getElementById('productModal');
+        const closeModal = document.getElementById('closeModal');
+        const modalTitle = document.getElementById('modalTitle');
+        const modalImage = document.getElementById('modalImage');
+        const modalType = document.getElementById('modalType');
+        const modalName = document.getElementById('modalName');
+        const modalPrice = document.getElementById('modalPrice');
+        const modalDescription = document.getElementById('modalDescription');
+        const modalSize = document.getElementById('modalSize');
+        const modalConcentration = document.getElementById('modalConcentration');
+        const modalFamily = document.getElementById('modalFamily');
+        const modalTopNotes = document.getElementById('modalTopNotes');
+        const modalBaseNotes = document.getElementById('modalBaseNotes');
+        const modalLongevity = document.getElementById('modalLongevity');
+        const addToCartBtn = document.getElementById('addToCart');
+        const addToWishlistBtn = document.getElementById('addToWishlist');
+
+        let activeCategory = 'all';
+        let currentProduct = null;
+
+        // Initialize the page
+        document.addEventListener('DOMContentLoaded', function() {
+            renderFragrances(fragrances);
+            setupEventListeners();
+        });
+
+        // Render fragrances to the grid
+        function renderFragrances(fragranceArray) {
+            fragranceGrid.innerHTML = '';
+            
+            fragranceArray.forEach(fragrance => {
+                const card = document.createElement('div');
+                card.className = 'fragrance-card';
+                card.dataset.id = fragrance.id;
+                card.dataset.type = fragrance.type;
+                
+                card.innerHTML = `
+                    <div class="fragrance-img">
+                        <img src="${fragrance.image}" alt="${fragrance.name}">
+                    </div>
+                    <div class="fragrance-info">
+                        <div class="fragrance-type">${fragrance.category}</div>
+                        <h3 class="fragrance-name">${fragrance.name}</h3>
+                        <p class="fragrance-desc">${fragrance.description}</p>
+                        <div class="fragrance-price">
+                            <span class="price">${fragrance.price}</span>
+                            <a href="#" class="view-details" data-id="${fragrance.id}">View Details</a>
+                        </div>
+                    </div>
+                `;
+                
+                fragranceGrid.appendChild(card);
+            });
+            
+            // Add event listeners to view details buttons
+            document.querySelectorAll('.view-details').forEach(button => {
+                button.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const fragranceId = parseInt(this.dataset.id);
+                    showProductDetails(fragranceId);
+                });
+            });
+            
+            // Add event listeners to entire cards
+            document.querySelectorAll('.fragrance-card').forEach(card => {
+                card.addEventListener('click', function(e) {
+                    if (!e.target.classList.contains('view-details')) {
+                        const fragranceId = parseInt(this.dataset.id);
+                        showProductDetails(fragranceId);
+                    }
+                });
+            });
+        }
+
+        // Setup event listeners
+        function setupEventListeners() {
+            // Category filtering
+            categoryButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    // Update active button
+                    categoryButtons.forEach(btn => btn.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    // Get category
+                    activeCategory = this.dataset.category;
+                    
+                    // Filter fragrances
+                    let filteredFragrances;
+                    if (activeCategory === 'all') {
+                        filteredFragrances = fragrances;
+                    } else {
+                        filteredFragrances = fragrances.filter(f => f.type === activeCategory);
+                    }
+                    
+                    // Render filtered fragrances
+                    renderFragrances(filteredFragrances);
+                });
+            });
+            
+            // Modal close button
+            closeModal.addEventListener('click', function() {
+                productModal.classList.remove('active');
+            });
+            
+            // Close modal when clicking outside
+            productModal.addEventListener('click', function(e) {
+                if (e.target === this) {
+                    productModal.classList.remove('active');
+                }
+            });
+            
+            // Add to cart button
+            addToCartBtn.addEventListener('click', function() {
+                if (currentProduct) {
+                    alert(`Added ${currentProduct.name} to your shopping bag!`);
+                    productModal.classList.remove('active');
+                }
+            });
+            
+            // Add to wishlist button
+            addToWishlistBtn.addEventListener('click', function() {
+                if (currentProduct) {
+                    alert(`Added ${currentProduct.name} to your wishlist!`);
+                    productModal.classList.remove('active');
+                }
+            });
+        }
+
+        // Show product details in modal
+        function showProductDetails(fragranceId) {
+            const fragrance = fragrances.find(f => f.id === fragranceId);
+            
+            if (!fragrance) return;
+            
+            currentProduct = fragrance;
+            
+            // Update modal content
+            modalTitle.textContent = fragrance.name;
+            modalImage.src = fragrance.image;
+            modalImage.alt = fragrance.name;
+            modalType.textContent = fragrance.category;
+            modalName.textContent = fragrance.name;
+            modalPrice.textContent = fragrance.price;
+            modalDescription.textContent = fragrance.description;
+            modalSize.textContent = fragrance.size;
+            modalConcentration.textContent = fragrance.concentration;
+            modalFamily.textContent = fragrance.family;
+            modalTopNotes.textContent = fragrance.topNotes;
+            modalBaseNotes.textContent = fragrance.baseNotes;
+            modalLongevity.textContent = fragrance.longevity;
+            
+            // Show modal
+            productModal.classList.add('active');
+            
+            // Prevent body scroll when modal is open
+            document.body.style.overflow = 'hidden';
+            
+            // Re-enable body scroll when modal is closed
+            productModal.addEventListener('transitionend', function handler() {
+                if (!productModal.classList.contains('active')) {
+                    document.body.style.overflow = 'auto';
+                    productModal.removeEventListener('transitionend', handler);
+                }
+            });
+        }
+    </script>
+</body>
+</html>
