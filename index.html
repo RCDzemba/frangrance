@@ -19,6 +19,108 @@
             overflow-x: hidden;
         }
         
+        /* MOBILE TOP NAVIGATION BAR */
+        .mobile-top-nav {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background-color: white;
+            z-index: 1100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            padding: 15px 20px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .mobile-nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .mobile-logo {
+            font-size: 20px;
+            font-weight: 300;
+            letter-spacing: 2px;
+            color: #000;
+            text-decoration: none;
+        }
+        
+        .mobile-menu-toggle {
+            background: none;
+            border: none;
+            font-size: 24px;
+            color: #333;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+        
+        .mobile-menu-toggle:hover {
+            color: #8a6d3b;
+        }
+        
+        .mobile-nav-menu {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            width: 100%;
+            background-color: white;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            z-index: 1100;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease;
+        }
+        
+        .mobile-nav-menu.active {
+            display: block;
+            max-height: 500px;
+        }
+        
+        .mobile-nav-items {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .mobile-nav-item {
+            border-bottom: 1px solid #f0f0f0;
+        }
+        
+        .mobile-nav-item:last-child {
+            border-bottom: none;
+        }
+        
+        .mobile-nav-link {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 18px 20px;
+            color: #333;
+            text-decoration: none;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s;
+        }
+        
+        .mobile-nav-link:hover {
+            background-color: #f9f9f9;
+            color: #8a6d3b;
+        }
+        
+        .mobile-nav-link i {
+            width: 20px;
+            text-align: center;
+            font-size: 16px;
+        }
+        
+        .mobile-nav-link.active {
+            color: #8a6d3b;
+            background-color: rgba(138, 109, 59, 0.05);
+        }
+        
         /* Scroll progress bar */
         .scroll-progress {
             position: fixed;
@@ -792,15 +894,19 @@
         }
         
         @media (max-width: 768px) {
-            .side-nav {
-                left: 15px;
-                padding: 15px 8px;
+            /* Show mobile navigation on phone screens */
+            .mobile-top-nav {
+                display: block;
             }
             
-            .side-nav-btn {
-                width: 35px;
-                height: 35px;
-                font-size: 12px;
+            /* Adjust main header to account for mobile nav */
+            .header {
+                top: 60px; /* Height of mobile nav */
+            }
+            
+            /* Hide side nav on mobile */
+            .side-nav {
+                display: none;
             }
             
             .main-nav {
@@ -846,9 +952,103 @@
                 padding: 8px 12px;
             }
         }
+        
+        @media (max-width: 480px) {
+            .mobile-logo {
+                font-size: 18px;
+            }
+            
+            .mobile-menu-toggle {
+                font-size: 22px;
+            }
+            
+            .mobile-nav-link {
+                padding: 16px 20px;
+                font-size: 13px;
+            }
+            
+            .header {
+                top: 55px; /* Adjust for smaller mobile nav */
+            }
+        }
     </style>
 </head>
 <body>
+    <!-- MOBILE TOP NAVIGATION BAR -->
+    <div class="mobile-top-nav" id="mobileTopNav">
+        <div class="mobile-nav-container">
+            <a href="/" class="mobile-logo">DIOR</a>
+            <button class="mobile-menu-toggle" id="mobileMenuToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+        
+        <div class="mobile-nav-menu" id="mobileNavMenu">
+            <ul class="mobile-nav-items">
+                <li class="mobile-nav-item">
+                    <a href="/" class="mobile-nav-link active">
+                        <i class="fas fa-home"></i>
+                        Home
+                    </a>
+                </li>
+                <li class="mobile-nav-item">
+                    <a href="#" class="mobile-nav-link">
+                        <i class="fas fa-palette"></i>
+                        Makeup
+                    </a>
+                </li>
+                <li class="mobile-nav-item">
+                    <a href="#" class="mobile-nav-link">
+                        <i class="fas fa-spa"></i>
+                        Skincare
+                    </a>
+                </li>
+                <li class="mobile-nav-item">
+                    <a href="Frangrance.html" class="mobile-nav-link">
+                        <i class="fas fa-wine-bottle"></i>
+                        Fragrance
+                    </a>
+                </li>
+                <li class="mobile-nav-item">
+                    <a href="best-seller.html" class="mobile-nav-link">
+                        <i class="fas fa-crown"></i>
+                        Best Sellers
+                    </a>
+                </li>
+                <li class="mobile-nav-item">
+                    <a href="new-items.html" class="mobile-nav-link">
+                        <i class="fas fa-star"></i>
+                        New Arrivals
+                    </a>
+                </li>
+                <li class="mobile-nav-item">
+                    <a href="Gifts.html" class="mobile-nav-link">
+                        <i class="fas fa-gift"></i>
+                        Gifts
+                    </a>
+                </li>
+                <li class="mobile-nav-item">
+                    <a href="#" class="mobile-nav-link">
+                        <i class="fas fa-search"></i>
+                        Search
+                    </a>
+                </li>
+                <li class="mobile-nav-item">
+                    <a href="#" class="mobile-nav-link">
+                        <i class="far fa-user"></i>
+                        Account
+                    </a>
+                </li>
+                <li class="mobile-nav-item">
+                    <a href="#" class="mobile-nav-link">
+                        <i class="fas fa-shopping-bag"></i>
+                        Bag (0)
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </div>
+    
     <!-- Scroll Progress Bar -->
     <div class="scroll-progress"></div>
     
@@ -883,9 +1083,7 @@
     <!-- Header with scroll effects -->
     <header class="header">
         <div class="top-nav">
-            <a href="/" class="logo">
-                <img src="hills-logo.png" alt="HillsCars">
-            </a>
+            <a href="/" class="logo">DIOR</a>
             <div class="nav-icons">
                 <a href="#"><i class="fas fa-search"></i></a>
                 <a href="#"><i class="far fa-user"></i></a>
@@ -894,8 +1092,8 @@
             </div>
         </div>
         <nav class="main-nav">
-            
-            
+            <a href="#">Makeup</a>
+            <a href="#">Skincare</a>
             <a href="Frangrance.html">Fragrance</a>
             <a href="best-seller.html">Best Sellers</a>
             <a href="new-items.html">New</a>
@@ -1130,6 +1328,48 @@
     </div>
 
     <script>
+        // Mobile Navigation Functionality
+        const mobileMenuToggle = document.getElementById('mobileMenuToggle');
+        const mobileNavMenu = document.getElementById('mobileNavMenu');
+        const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+        const mobileTopNav = document.getElementById('mobileTopNav');
+        
+        // Toggle mobile menu
+        mobileMenuToggle.addEventListener('click', function() {
+            mobileNavMenu.classList.toggle('active');
+            const icon = this.querySelector('i');
+            
+            if (mobileNavMenu.classList.contains('active')) {
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-times');
+            } else {
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            }
+        });
+        
+        // Close mobile menu when clicking a link
+        mobileNavLinks.forEach(link => {
+            link.addEventListener('click', function() {
+                mobileNavMenu.classList.remove('active');
+                mobileMenuToggle.querySelector('i').classList.remove('fa-times');
+                mobileMenuToggle.querySelector('i').classList.add('fa-bars');
+                
+                // Update active link
+                mobileNavLinks.forEach(l => l.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+        
+        // Close mobile menu when clicking outside
+        document.addEventListener('click', function(event) {
+            if (!mobileTopNav.contains(event.target) && mobileNavMenu.classList.contains('active')) {
+                mobileNavMenu.classList.remove('active');
+                mobileMenuToggle.querySelector('i').classList.remove('fa-times');
+                mobileMenuToggle.querySelector('i').classList.add('fa-bars');
+            }
+        });
+        
         // Scroll-based effects
         let lastScrollTop = 0;
         const header = document.querySelector('.header');
@@ -1235,20 +1475,22 @@
             const scrolled = (winScroll / height) * 100;
             scrollProgress.style.width = scrolled + "%";
             
-            // Header hide/show on scroll
-            if (scrollTop > 100) {
-                header.classList.add('scrolled');
-                
-                if (scrollTop > lastScrollTop && scrollTop > 200) {
-                    // Scrolling down - hide header
-                    header.classList.add('hidden');
+            // Header hide/show on scroll (only on desktop)
+            if (window.innerWidth > 768) {
+                if (scrollTop > 100) {
+                    header.classList.add('scrolled');
+                    
+                    if (scrollTop > lastScrollTop && scrollTop > 200) {
+                        // Scrolling down - hide header
+                        header.classList.add('hidden');
+                    } else {
+                        // Scrolling up - show header
+                        header.classList.remove('hidden');
+                    }
                 } else {
-                    // Scrolling up - show header
+                    header.classList.remove('scrolled');
                     header.classList.remove('hidden');
                 }
-            } else {
-                header.classList.remove('scrolled');
-                header.classList.remove('hidden');
             }
             
             lastScrollTop = scrollTop;
@@ -1353,7 +1595,7 @@
         // Initialize on load
         document.addEventListener('DOMContentLoaded', function() {
             // Initial header state
-            if (window.scrollY > 100) {
+            if (window.scrollY > 100 && window.innerWidth > 768) {
                 header.classList.add('scrolled');
             }
             
@@ -1373,7 +1615,7 @@
         // Smooth scrolling for anchor links
         document.querySelectorAll('a[href^="#"]').forEach(anchor => {
             anchor.addEventListener('click', function(e) {
-                if (this.classList.contains('side-nav-btn')) return; // Already handled
+                if (this.classList.contains('side-nav-btn') || this.classList.contains('mobile-nav-link')) return; // Already handled
                 
                 e.preventDefault();
                 
